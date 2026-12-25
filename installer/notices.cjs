@@ -2,7 +2,7 @@
 const fs=require('node:fs')
 const path=require('node:path')
 const root=path.resolve(__dirname,'..')
-const dest=path.join(process.argv[2]||path.join(root,'dist','0.4.0','ReArena'),'ThirdPartyNotices.txt')
+const dest=path.join(process.argv[2]||path.join(root,'dist','0.4.1','ReArena'),'ThirdPartyNotices.txt')
 const read=p=>fs.readFileSync(p,'utf8').replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n')
 const localCache=path.join(root,'.tools','cargo')
 const registry=path.join(fs.existsSync(localCache)?localCache:process.env.CARGO_HOME||path.join(require('os').homedir(),'.cargo'),'registry','src')
@@ -78,7 +78,7 @@ for(const pkg of local){
 }
 const separator='='.repeat(78)
 const lines=[
- 'ReArena Studio 0.4.0 — Third-party notices','',
+ 'ReArena Studio 0.4.1 — Third-party notices','',
  read(path.join(__dirname,'ffmpeg-notice.txt')).trim(),
  'See ffmpeg/LICENSE.txt and ffmpeg/configuration.txt in this distribution.','',
  'Rust dependency inventory','',

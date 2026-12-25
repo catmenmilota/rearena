@@ -19,12 +19,12 @@ The editor, installer, remote and browser receiver support Arabic, Chinese, Engl
 
 ## Features
 
-- Native Rust and wgpu desktop editor with Win32 context menus, free transform, snapping, guides and operator-only objects.
+- WebView2 editor hosted by Rust with a wgpu compositor with Win32 context menus, free transform, snapping, guides and operator-only objects.
 - Independent position, size, rotation and opacity tracks. Select multiple keys, adjust Bézier handles, save motion presets and define entry, idle and exit phases.
 - Copy, move, mirror or span layers across displays. Use test patterns, bezel compensation and a camera-based latency check for video walls.
 - Combine images, video with alpha, chroma key, capture devices, dynamic text and static PDF or PPTX pages. Replace media during playout or wait for a manual video start.
 - Search cues and operator notes. Start, pause, restart or stop live video from the workstation or phone.
-- Run the HTTP server in the same process. Browser receivers use local playback and share a scheduled timebase. The editor itself requires no browser runtime.
+- Run the HTTP server in the same process. Browser receivers use local playback and share a scheduled timebase. The Windows host checks for the Microsoft Edge WebView2 Runtime. Setup and the portable app run the bundled Microsoft Evergreen bootstrapper silently when the runtime is missing. This initial installation requires internet access.
 
 ![Preview and program monitors in the English rundown](site/screens/en/show.png)
 
@@ -33,8 +33,12 @@ The editor, installer, remote and browser receiver support Arabic, Chinese, Engl
 - The target is **at most 100 ms of inter-output skew**. A scheduled start includes lead time. Browser reports do not measure display processors or panel latency. Rehearse on the actual hardware and film a common test transition before relying on the result.
 - LAN mode uses unencrypted HTTP. The QR link grants control of the show until the process exits. Use an isolated production network. Do not expose the port to the internet.
 - Documents are rendered as static pages. For complex PowerPoint layouts, export a PDF first. Browser video codec support varies and browser output is muted.
-- Very large projects need enough RAM for their embedded sources. Video frame size is also limited by GPU texture dimensions and a 128 MiB decoded frame budget.
+- Very large projects need enough RAM for their embedded sources. Resolution also depends on the GPU texture limit and WebView2 decoder support.
 - ReArena focuses on live playout. It does not export edited movies, encode RTMP streams or provide arbitrary projector warping.
+
+## Landing page
+
+The [site folder](site/README.md) is a standalone Docker Compose project. Run `docker compose up -d --build --wait` inside that folder to preview it on [localhost](http://127.0.0.1:8080/).
 
 ## Build from source
 
@@ -47,7 +51,7 @@ cargo install wasm-bindgen-cli --version 0.2.100 --locked
 .\native\target\release\rearena.exe
 ```
 
-Use `-SkipGpu` to reuse the checked-in receiver module. See [build instructions](docs/BUILD.md) and [FFmpeg provenance](installer/ffmpeg-notice.txt) for the exact shared runtime, packaging prerequisites and hashes. The editor stores media inside .arena project files. Use copies when testing an older project.
+Use `-SkipGpu` to reuse the checked-in receiver module. See [build instructions](docs/BUILD.md) and [FFmpeg provenance](installer/ffmpeg-notice.txt) for the exact shared runtime, packaging prerequisites and hashes. For development, copy WebView2Loader.dll and MicrosoftEdgeWebview2Setup.exe from installer/webview2 alongside the executable. The editor stores media inside .arena project files. Use copies when testing an older project.
 
 ## Verification
 
@@ -58,7 +62,7 @@ node tests/sync.cjs
 node tests/calibration.cjs
 node tests/manual.cjs
 node site/build.cjs
-node tests/landing.cjs
+node site/landing.cjs
 ```
 
 Set `REARENA_FIXTURES` to the absolute path of `tests/media` to include document and video fixtures. Browser tests require Playwright and Chrome. The manual generator needs the Node package marked. The website generator has no third-party dependencies. It writes six static pages, metadata, alternate language links and a sitemap to `site/public`. Set `SITE_URL` to override the GitHub Pages base URL.

@@ -134,3 +134,24 @@ fn translations_have_matching_slots() {
     }
     assert!(TABLE.len() > 300)
 }
+
+pub fn select(code: &str) {
+    if let Some(idx) = CODES.iter().position(|v| *v == code) {
+        LANGUAGE.store(idx, Relaxed);
+        if let Some(f) = path() {
+            let _ = std::fs::create_dir_all(f.parent().unwrap());
+            let _ = std::fs::write(f, code);
+        }
+    }
+}
+pub fn locales() -> serde_json::Value {
+    let mut map = serde_json::Map::new();
+    for (key, row) in TABLE.iter() {
+        map.insert(key.clone(), serde_json::json!(&row[..5]));
+    }
+    serde_json::Value::Object(map)
+}
+
+pub fn code() -> &'static str {
+    CODES[LANGUAGE.load(Relaxed)]
+}

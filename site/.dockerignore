@@ -1,0 +1,12 @@
+**
+!Dockerfile
+!build.cjs
+!main.css
+!main.js
+!nginx.conf
+!copy/
+!copy/*.json
+!screens/
+!screens/*/
+!screens/*/*.png
+!Guide.html

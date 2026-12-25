@@ -34,7 +34,10 @@ require('./launch.cjs')(async address=>{
   assert.ok(body.length>0,route)
   if(mime==='application/wasm')assert.ok(WebAssembly.validate(body),'Invalid embedded Wasm module')
  }
- for(const path of ['/desktop.js','/app.js','/receiver.html','/project-open','/project-save'])await request(path,admin,404)
+ for(const path of ['/desktop.js','/receiver.html','/project-open'])await request(path,admin,404)
+ await request('/app.js','',200)
+ await request('/locales.json',admin,200)
+ await request('/project-save',admin,403,post(''))
  await request('/remote/state','',403)
  const id='/'+randomUUID()
  const type='video/webm'

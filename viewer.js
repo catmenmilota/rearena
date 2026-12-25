@@ -196,6 +196,7 @@ function inputFrame(l,admin){
 export function playlistFrame(l,slot,t,source){
  const items=l.items
  if(!items?.length)return
+ if(Number.isInteger(l.slide)){const item=items[l.slide];return item&&source({id:l.id,asset:item.asset,kind:"image"},slot,0)}
  const length=items.reduce((sum,item)=>sum+item.duration,0)
  if(!(length>0))return
  let local=Math.max(0,t)
@@ -359,7 +360,10 @@ function draw(canvas,s,t,slot='edit'){
 
 // A diagnostic link is opt-in. The local renderer keeps playing underneath
 // so the receiver can return to program instantly without reloading media.
-function diagnostic(mode){
+let stopDiagnostic
+export function diagnostic(mode){
+ stopDiagnostic?.()
+ if(mode!=='grid'&&mode!=='clock')return
  const canvas=document.createElement('canvas'),button=document.createElement('button')
  canvas.id='calibration'
  canvas.style.cssText='position:fixed;inset:0;background:#000;pointer-events:none'
@@ -367,12 +371,14 @@ function diagnostic(mode){
  document.body.prepend(canvas)
  $('#controls').append(button)
  function close(){
+  stopDiagnostic=null
   canvas.remove();button.remove()
   document.removeEventListener('keydown',keyDown)
   const url=new URL(location.href)
   url.searchParams.delete('calibration')
   history.replaceState(null,'',url)
  }
+ stopDiagnostic=close
  function keyDown(e){if(e.code==='Space'){e.preventDefault();close()}}
  document.addEventListener('keydown',keyDown)
  button.onclick=close

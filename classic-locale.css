@@ -1,0 +1,28 @@
+main > header select.classic-language {
+ color-scheme:dark;
+ background:#292d34;
+ color:#e4e9ef;
+ font:12px/1.35 "Segoe UI",sans-serif;
+ width:94px;
+ min-width:68px;
+ height:27px;
+ padding:0 5px;
+ border:1px solid #444a54;
+ border-radius:4px;
+ cursor:pointer;
+ flex:0 1 auto;
+ margin:0 0 0 4px;
+}
+main > header select.classic-language:hover {background:#353b45}
+main > header select.classic-language:focus-visible {outline:1px solid #68b7ff;outline-offset:1px}
+main > header.startbar select.classic-language {width:106px;margin-left:12px}
+html:lang(ar) :is(button,h1,h2,h3,p,summary,.palette-title,.tl-label,.classic-language,#toast) {
+ direction:rtl;
+ unicode-bidi:isolate;
+}
+html:lang(ar) :is(.tl-clip,.tl-name,.item,.studio-tabs button,.studio-modes,.show .views h3) {direction:ltr}
+html:lang(ar) :is(.studio-inspector,.studio-library,.tl-tools,.startmenu) {font-family:"Segoe UI",Tahoma,sans-serif}
+@media (max-width:1130px) {
+ main > header:not(.startbar) select.classic-language {width:77px;padding-inline:2px}
+ main > header:not(.startbar) .studio-modes button {padding-inline:6px}
+}

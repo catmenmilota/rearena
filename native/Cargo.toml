@@ -1,6 +1,6 @@
 [package]
 name = "rearena"
-version = "0.4.0"
+version = "0.4.1"
 edition = "2021"
 publish = false
 
@@ -24,6 +24,8 @@ url = "2"
 rfd = {version="0.15", default-features=false}
 unicode-bidi = "0.3"
 arabic_reshaper = "0.4.2"
+wry = { version="=0.53.5", default-features=false, features=["drag-drop","protocol","os-webview"] }
+tao = { version="=0.34.8", default-features=false, features=["rwh_06"] }
 
 [build-dependencies]
 winres = "0.1"
@@ -32,3 +34,4 @@ winres = "0.1"
 opt-level = 2
 strip = true
 codegen-units = 16
+

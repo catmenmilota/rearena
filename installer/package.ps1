@@ -2,12 +2,13 @@ param([string]$Compiler='ISCC.exe',[switch]$SkipBuild)
 $ErrorActionPreference='Stop'
 Set-Location (Split-Path $PSScriptRoot)
 if (!$SkipBuild) {& .\build-native.ps1}
-$release=Join-Path $PWD 'dist\0.4.0'
+$release=Join-Path $PWD 'dist\0.4.1'
 $dest=Join-Path $release 'ReArena'
 # Check the entire tree before writing to it. An old build, a user project
 # or a log dropped next to the executable must never enter a distribution.
 $runtime=Join-Path $PWD '.tools\ffmpeg-lgpl\ffmpeg-n8.1-latest-win64-lgpl-shared-8.1'
 $allowed=@('ReArena.exe','ReArena-LAN.cmd','Guide.html','ThirdPartyNotices.txt','LICENSE',
+ 'WebView2Loader.dll','WebView2-License.txt','WebView2-Notice.txt','MicrosoftEdgeWebview2Setup.exe',
  'ffmpeg\ffmpeg-notice.txt','ffmpeg\LICENSE.txt','ffmpeg\configuration.txt',
  'ffmpeg\bin\ffmpeg.exe','ffmpeg\bin\ffplay.exe','ffmpeg\bin\ffprobe.exe',
  'ffmpeg\bin\avcodec-62.dll','ffmpeg\bin\avdevice-62.dll','ffmpeg\bin\avfilter-11.dll',
@@ -34,6 +35,7 @@ if (!(Test-Path -LiteralPath "$runtime\bin\ffmpeg.exe")) {
 }
 New-Item -ItemType Directory -Force $dest | Out-Null
 Copy-Item -LiteralPath native/target/release/rearena.exe -Destination "$dest\ReArena.exe"
+& .\installer\runtime.ps1 -Destination $dest
 & .\installer\media.ps1 -Destination $dest -Source $runtime
 Copy-Item -LiteralPath installer/ReArena-LAN.cmd -Destination $dest
 Copy-Item -LiteralPath LICENSE -Destination $dest

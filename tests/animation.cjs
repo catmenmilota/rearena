@@ -5,6 +5,38 @@ const base={x:20,y:30,w:80,h:70,opacity:100,rotation:0}
 const legacy=()=>({...base,keys:[{...base,t:0},{...base,t:4,x:60,rotation:180,opacity:50}]})
 const near=(actual,expected)=>assert.ok(Math.abs(actual-expected)<1e-5,actual+' ≠ '+expected)
 
+test('v3 phases hold or loop until scheduled exit, then stop',()=>{
+ const {sceneClock,phaseBounds,exitDuration,validatePhases}=require('../animation.js')
+ const sc={duration:10,loop:true,exitAt:5000,phases:{enabled:true,entry:2,idleLoop:true,exit:1}}
+ assert.ok(validatePhases(sc))
+ assert.deepEqual(phaseBounds(sc),[2,9])
+ assert.equal(sceneClock(sc,1,4000),1)
+ assert.equal(sceneClock(sc,11,4999),4)
+ assert.equal(sceneClock(sc,11,5000),9)
+ assert.equal(sceneClock(sc,11,5500),9.5)
+ assert.equal(sceneClock(sc,11,9000),10)
+ assert.equal(exitDuration(sc),1)
+ sc.phases.idleLoop=false
+ assert.equal(sceneClock(sc,11,4999),9)
+ sc.phases.enabled=false
+ assert.equal(sceneClock(sc,11,9000),1)
+ assert.equal(exitDuration(sc),0)
+ sc.phases.exit=-1
+ assert.equal(validatePhases(sc),false)
+})
+
+test('native ReArena.motion JSON round-trip preserves handles and ignores empty channels',()=>{
+ const {motionPreset,motionTracks}=require('../animation.js')
+ const tracks={x:[{t:0,v:1,mode:'bezier',out:[.5,1.3]},{t:2,v:3,in:[.8,1]}],y:[]}
+ const data=motionPreset({...base,tracks})
+ assert.deepEqual(data,{format:'ReArena.motion',version:1,tracks:{x:tracks.x}})
+ const copy=motionTracks(JSON.parse(JSON.stringify(data)))
+ copy.x[0].out[0]=0
+ assert.equal(tracks.x[0].out[0],.5)
+ assert.throws(()=>motionTracks({...data,version:2}))
+ assert.throws(()=>motionTracks({...data,tracks:{x:[{t:0,v:1},{t:0,v:2}]}}))
+})
+
 test('Independent scalar sampling holds endpoints and changes hold at the exact next time',()=>{
  const keys=[{t:.5,v:70,mode:'hold'},{t:2,v:10},{t:3,v:90}]
  assert.equal(sample([],1,17),17)

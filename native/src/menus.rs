@@ -237,3 +237,71 @@ pub fn popup(target: &str, selected: bool) -> Option<&'static str> {
     }
     items.get((n - 1) as usize).map(|p| p.0)
 }
+
+#[link(name = "user32")]
+extern "system" {
+    fn CreateMenu() -> Handle;
+    fn SetMenu(hwnd: Handle, menu: Handle) -> i32;
+    fn DrawMenuBar(hwnd: Handle) -> i32;
+    fn GetMenu(hwnd: Handle) -> Handle;
+    fn EnableMenuItem(menu: Handle, id: u32, flags: u32) -> i32;
+}
+const BASE: usize = 0x2000;
+const STRIDE: usize = 128;
+pub fn bar_command(id: usize) -> Option<&'static str> {
+    let slot = id.checked_sub(BASE)?;
+    let action = BAR.get(slot / STRIDE)?.1.get(slot % STRIDE)?.0;
+    (!action.is_empty()).then_some(action)
+}
+pub fn attach(hwnd: Handle) -> bool {
+    let menu = Menu(unsafe { CreateMenu() });
+    if menu.0 == 0 {
+        return false;
+    }
+    for (i, &(title, items)) in BAR.iter().enumerate() {
+        let Some(sub) = Menu::popup(items, BASE + i * STRIDE, "home", false) else {
+            return false;
+        };
+        if !menu.append(0x10, sub.0 as usize, crate::i18n::raw(title)) {
+            return false;
+        }
+        std::mem::forget(sub); // parent owns the submenu
+    }
+    unsafe {
+        let old = GetMenu(hwnd);
+        if SetMenu(hwnd, menu.0) == 0 {
+            return false;
+        }
+        std::mem::forget(menu); // owned by the window until replacement
+        if old != 0 {
+            DestroyMenu(old);
+        }
+        DrawMenuBar(hwnd);
+    }
+    true
+}
+pub fn update(hwnd: Handle, mode: &str, selected: bool) {
+    unsafe {
+        let menu = GetMenu(hwnd);
+        if menu == 0 {
+            return;
+        }
+        for (i, &(_, items)) in BAR.iter().enumerate() {
+            for (j, &(cmd, _)) in items.iter().enumerate() {
+                if cmd.is_empty() {
+                    continue;
+                }
+                EnableMenuItem(
+                    menu,
+                    (BASE + i * STRIDE + j) as u32,
+                    if enabled(cmd, mode, selected) {
+                        0
+                    } else {
+                        MF_GRAYED
+                    },
+                );
+            }
+        }
+        DrawMenuBar(hwnd);
+    }
+}

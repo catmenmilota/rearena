@@ -1,5 +1,5 @@
 ﻿#define AppName "ReArena"
-#define Version "0.4.0"
+#define Version "0.4.1"
 [Setup]
 AppId={{272C3DC3-C08F-45DA-BD9E-F8B7788E572E}
 AppName={#AppName}
@@ -53,14 +53,21 @@ fr.LanTitle=Réseau local
 es.LanTitle=Red local
 zh.LanTitle=局域网
 ar.LanTitle=الشبكة المحلية
+ru.RuntimeCheck=Проверка WebView2 и установка при необходимости…
+en.RuntimeCheck=Checking WebView2 and installing it if needed…
+fr.RuntimeCheck=Vérification de WebView2 et installation si nécessaire…
+es.RuntimeCheck=Comprobando WebView2 e instalándolo si es necesario…
+zh.RuntimeCheck=正在检查 WebView2 并在需要时安装…
+ar.RuntimeCheck=جارٍ التحقّق من WebView2 وتثبيته عند الحاجة…
+ru.RuntimeError=ReArena установлена, но среда Microsoft Edge WebView2 недоступна. Проверьте подключение к интернету и запустите ReArena снова. Если проблема повторится, установите WebView2 Runtime с сайта Microsoft.
+en.RuntimeError=ReArena is installed, but Microsoft Edge WebView2 is unavailable. Check your internet connection and open ReArena again. If this persists, install the WebView2 Runtime from Microsoft.
+fr.RuntimeError=ReArena est installé, mais Microsoft Edge WebView2 est indisponible. Vérifiez votre connexion Internet et relancez ReArena. Si le problème persiste, installez WebView2 Runtime depuis le site de Microsoft.
+es.RuntimeError=ReArena se ha instalado, pero Microsoft Edge WebView2 no está disponible. Comprueba tu conexión a Internet y abre ReArena de nuevo. Si el problema continúa, instala WebView2 Runtime desde el sitio de Microsoft.
+zh.RuntimeError=ReArena 已安装，但 Microsoft Edge WebView2 不可用。请检查网络连接并重新启动 ReArena。如果问题仍然存在，请从微软网站安装 WebView2 运行时。
+ar.RuntimeError=تم تثبيت ReArena، لكن Microsoft Edge WebView2 غير متاح. تحقّق من اتصالك بالإنترنت وافتح ReArena من جديد. إذا استمرت المشكلة، ثبّت WebView2 Runtime من موقع Microsoft.
 [Tasks]
 Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; Flags: unchecked
 Name: "association"; Description: "{cm:AssocFileExtension,ReArena,.arena}"
-[InstallDelete]
-; Only remove exact, unmodified files from the previous Windows build.
-Type: files; Name: "{app}\WebView2Loader.dll"; Check: LegacyFile('WebView2Loader.dll', '8427B1FC58EC707813E5C0A51EB5D69397BB333250A7B891BE4D3B123F1E0F1C')
-Type: files; Name: "{app}\WebView2-License.txt"; Check: LegacyFile('WebView2-License.txt', '0AF8F1B807512AAE39C2AC1AA4D0CAE65CABECB6FD554B8439A5162A0D6ECA55')
-Type: files; Name: "{app}\WebView2-Notice.txt"; Check: LegacyFile('WebView2-Notice.txt', '106423785C5B7EBA0A8E61D1837F2132E9C828E20AD530F565D981C1DF60DD90')
 [Files]
 Source: "..\dist\{#Version}\ReArena\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs
 [Icons]
@@ -75,21 +82,44 @@ Root: HKCU; Subkey: "Software\Classes\ReArena.Project"; ValueType: string; Value
 Root: HKCU; Subkey: "Software\Classes\ReArena.Project\DefaultIcon"; ValueType: string; ValueData: """{app}\ReArena.exe"",0"; Tasks: association; Check: not TestInstall
 Root: HKCU; Subkey: "Software\Classes\ReArena.Project\shell\open\command"; ValueType: string; ValueData: """{app}\ReArena.exe"" --open ""%1"""; Tasks: association; Check: not TestInstall
 [Run]
-Filename: "{app}\ReArena.exe"; Description: "{cm:LaunchProgram,ReArena}"; Flags: nowait postinstall skipifsilent; Check: not TestInstall
+Filename: "{app}\ReArena.exe"; Description: "{cm:LaunchProgram,ReArena}"; Flags: nowait postinstall skipifsilent; Check: CanLaunch
 [Code]
+var
+  RuntimeFailed: Boolean;
+
 function TestInstall: Boolean;
 begin
   Result := ExpandConstant('{param:ISOLATED|0}') = '1';
 end;
 
-function LegacyFile(Name, ExpectedHash: String): Boolean;
-var
-  Path: String;
+function CanLaunch: Boolean;
 begin
-  Result := False;
-  Path := ExpandConstant('{app}\') + Name;
-  if FileExists(ExpandConstant('{app}\ReArena.exe')) and FileExists(Path) then
-    Result := CompareText(GetSHA256OfFile(Path), ExpectedHash) = 0;
+  Result := not TestInstall and not RuntimeFailed;
+end;
+
+procedure CurStepChanged(CurStep: TSetupStep);
+var
+  Code: Integer;
+  Ran: Boolean;
+begin
+  if (CurStep <> ssPostInstall) or TestInstall then Exit;
+  WizardForm.StatusLabel.Caption := CustomMessage('RuntimeCheck');
+  WizardForm.StatusLabel.Update;
+  { The app and portable edition share the runtime probe, bootstrapper
+    validation and post-install check. Never invoke the bootstrapper directly. }
+  Ran := ExecAsOriginalUser(ExpandConstant('{app}\ReArena.exe'),
+    '--ensure-runtime', ExpandConstant('{app}'), SW_HIDE, ewWaitUntilTerminated, Code);
+  RuntimeFailed := not Ran or (Code <> 0);
+  if RuntimeFailed then begin
+    Log(Format('WebView2 check failed (code %d)', [Code]));
+    SuppressibleMsgBox(CustomMessage('RuntimeError'), mbError, MB_OK, IDOK);
+  end;
+end;
+
+function GetCustomSetupExitCode: Integer;
+begin
+  Result := 0;
+  if RuntimeFailed then Result := 100;
 end;
 
 function ShortcutTitle(Key: String): String;

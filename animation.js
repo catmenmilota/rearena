@@ -77,3 +77,42 @@ export function validateAnimation(l){
   props.includes(p)&&Array.isArray(a)&&a.every((k,i)=>sorted(k,i,a)&&finite(k.v)&&
    [undefined,'linear','hold','bezier'].includes(k.mode)&&handle(k.in)&&handle(k.out)))
 }
+
+export function validatePhases(sc){
+ const p=sc.phases
+ return p==null||typeof p.enabled==='boolean'&&
+  ['entry','exit'].every(k=>Number.isFinite(p[k])&&p[k]>=0)&&typeof p.idleLoop==='boolean'
+}
+export function phaseBounds(sc){
+ const d=sc.duration,p=sc.phases
+ const a=Math.min(d,Math.max(0,p?.entry??Math.min(1,d/3)))
+ const b=Math.max(a,d-Math.max(0,p?.exit??Math.min(1,d/3)))
+ return [a,b]
+}
+export function exitDuration(sc){
+ return sc.phases?.enabled?sc.duration-phaseBounds(sc)[1]:0
+}
+export function sceneClock(sc,elapsed,nowMs){
+ const t=Math.max(0,elapsed),d=sc.duration,p=sc.phases
+ if(!p?.enabled)return sc.loop?t%d:Math.min(d,t)
+ const [a,b]=phaseBounds(sc)
+ if(sc.exitAt!=null&&nowMs>=sc.exitAt)return Math.min(d,b+(nowMs-sc.exitAt)/1000)
+ if(t<a)return t
+ return p.idleLoop&&b>a?a+(t-a)%(b-a):Math.min(t,b)
+}
+
+// Compatible with the native v3 editor. A preset contains only animated
+// channels, with absolute times and normalized cubic handles.
+export function motionTracks(data){
+ if(data?.format!=='ReArena.motion'||data.version!==1||
+    !validateAnimation({x:0,y:0,w:1,h:1,rotation:0,opacity:100,tracks:data.tracks}))
+  throw Error('Некорректный шаблон движения')
+ const tracks=Object.fromEntries(props.filter(p=>data.tracks[p]?.length).map(p=>[p,data.tracks[p]]))
+ if(!Object.keys(tracks).length)throw Error('В шаблоне нет анимации')
+ return structuredClone(tracks)
+}
+export function motionPreset(layer){
+ const data={format:'ReArena.motion',version:1,tracks:Object.fromEntries(props.map(p=>[p,trackOf(layer,p)]))}
+ data.tracks=motionTracks(data)
+ return data
+}

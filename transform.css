@@ -1,0 +1,61 @@
+/* Keep the controls at a stable physical size while zooming the content. */
+.editor .stage{
+ position:relative;display:flex;align-items:center;justify-content:center;
+ min-width:0;min-height:0;overflow:hidden;padding:18px 0 0 18px;
+ touch-action:none;user-select:none;isolation:isolate
+}
+.editor #artboard{flex:none;position:relative;cursor:inherit}
+.editor #selection{overflow:visible;pointer-events:none}
+.editor #selection #bounds,.editor #selection #pivot,.editor #selection #rotationStem{
+ stroke:var(--accent);stroke-width:1;vector-effect:non-scaling-stroke;fill:none
+}
+.editor #selection .resizeHandle,.editor #selection #rotateHandle{
+ stroke:#202228;fill:var(--accent);stroke-width:1;vector-effect:non-scaling-stroke
+}
+.editor .stage.freeTransform #selection #bounds{stroke-width:1.5}
+.editor .stage.freeTransform #selection .resizeHandle{fill:#fff;stroke:var(--accent)}
+.editor #pivot{display:none}
+.editor .stage.freeTransform #pivot{display:block}
+.editor .stage.handMode,.editor .stage.handMode #artboard{cursor:grab!important}
+.editor .stage.panning,.editor .stage.panning #artboard{cursor:grabbing!important}
+.editor .stage .ruler,.editor .stage .rulerOrigin{
+ position:absolute;z-index:2;pointer-events:none;background:#23252a;
+ box-shadow:0 0 0 1px #121316
+}
+.editor .stage .axisX{left:18px;top:0;width:calc(100% - 18px);height:18px}
+.editor .stage .axisY{left:0;top:18px;height:calc(100% - 18px);width:18px}
+.editor .stage .rulerOrigin{left:0;top:0;width:18px;height:18px}
+.editor .stage .rulerOrigin::after{content:'';position:absolute;inset:5px;border-left:1px solid #838894;border-top:1px solid #838894}
+.editor .transformCommit{
+ position:absolute;right:9px;top:27px;display:none;align-items:center;
+ background:#22252a;box-shadow:0 1px 5px #0006;border:1px solid #484b53;border-radius:4px;padding:2px;gap:2px
+}
+.editor .freeTransform .transformCommit{display:flex}
+.editor .transformCommit button{padding:3px 8px;font-size:14px;border:0;border-radius:2px}
+.editor .transformCommit button:last-child{color:var(--accent)}
+#zoomLevel{cursor:pointer;font-variant-numeric:tabular-nums}
+#zoomLevel:hover{color:var(--accent)}
+.editor .stage .ruler{pointer-events:auto}
+.editor .stage .axisX{cursor:ns-resize}
+.editor .stage .axisY{cursor:ew-resize}
+.editor .stage .transformCommit{z-index:3}
+.annotation-overlay{position:absolute;inset:0;pointer-events:none;z-index:1}
+.annotation-overlay output{position:absolute;padding:4px 8px;background:#1a2131ef;color:#e5edf7;border:1px solid #536880;border-radius:3px;z-index:3;font:12px Consolas,monospace}
+.guide-line{position:absolute;pointer-events:auto}
+.guide-line::after{content:'';position:absolute;background:#28d9ff;box-shadow:0 0 1px #073553}
+.guide-line:hover::after{background:white}
+.guide-x{width:7px;top:18px;bottom:0;cursor:ew-resize;transform:translateX(-50%)}
+.guide-x::after{width:1px;left:3px;top:0;bottom:0}
+.guide-y{height:7px;left:18px;right:0;cursor:ns-resize;transform:translateY(-50%)}
+.guide-y::after{height:1px;top:3px;left:0;right:0}
+.editor .stage .comment-pin{
+ position:absolute;pointer-events:auto;cursor:grab;transform:translate(-50%,-50%);z-index:2;
+ background:#ffcb54;color:#241e14;min-width:23px;height:23px;padding:0 4px;
+ border:1px solid #1b1710;border-radius:14px 14px 14px 2px;box-shadow:0 2px 6px #0005;font:600 11px 'Segoe UI',sans-serif
+}
+.editor .stage .comment-pin:hover{background:#ffdf92}
+.editor .stage.placing-comment,.editor .stage.placing-comment #artboard{cursor:crosshair!important}
+.editor .stage:is(.handMode,.placing-comment) .annotation-overlay *{pointer-events:none}
+.note-editor textarea{display:block;width:100%;margin:8px 0 15px;resize:vertical;font:14px 'Segoe UI',sans-serif;color:#f1f3f5;background:#1d1f24;border:1px solid #525762;border-radius:4px;padding:10px}
+.note-editor .row{justify-content:flex-end}
+.note-editor .erase{color:#ff9797;margin-right:auto}

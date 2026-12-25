@@ -11,14 +11,15 @@ const {chromium}=require(require.resolve('playwright',{paths:[__dirname,path.dir
  for(const lang of ['ru','en','fr','es','ar','zh']){
  for(const width of [1440,390,320]){
  await page.setViewportSize({width,height:900})
- await page.goto(pathToFileURL(path.resolve('site/public',lang==='en'?'':lang,'index.html')).href)
+ await page.goto(pathToFileURL(path.resolve(__dirname,'public',lang==='en'?'':lang,'index.html')).href)
  assert.equal(await page.locator('html').getAttribute('lang'),lang)
  assert.equal(await page.locator('link[hreflang]').count(),7)
  assert.equal(await page.locator('link[rel=canonical]').count(),1)
- assert.equal(await page.evaluate(()=>JSON.parse(document.querySelector('script[type="application/ld+json"]').textContent).softwareVersion),'0.4.0')
+ assert.match(await page.evaluate(()=>JSON.parse(document.querySelector('script[type="application/ld+json"]').textContent).downloadUrl),/releases\/latest\/download\//)
+ assert.equal(await page.locator('a[href*="/releases/latest/download/"]').count(),5)
  const full=await page.evaluate(()=>document.documentElement.scrollWidth)
  assert.ok(full<=width,lang+' '+width+' scrollWidth '+full)
- if(process.env.SITE_SHOTS&&width!==320)await page.screenshot({path:'.tools/'+lang+'-'+width+'.png'})
+ if(process.env.SITE_SHOTS&&width!==320)await page.screenshot({path:path.join(__dirname,'public')+'/'+lang+'-'+width+'.png'})
  for(let i=0;i<3;i++){
  await page.locator('.tabs button').nth(i).click()
  await page.locator('.screen:visible img').evaluate(img=>img.decode())

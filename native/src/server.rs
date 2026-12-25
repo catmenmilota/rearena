@@ -496,6 +496,38 @@ fn asset(path: &str) -> Option<(&'static str, &'static [u8])> {
     const HTML: &str = "text/html; charset=utf-8";
     Some(match path {
         "/" => (HTML, include_bytes!("../../viewer.html")),
+        "/app.js" => (JS, include_bytes!("../../app.js")),
+        "/studio.js" => (JS, include_bytes!("../../studio.js")),
+        "/guides.js" => (JS, include_bytes!("../../guides.js")),
+        "/overview.js" => (JS, include_bytes!("../../overview.js")),
+        "/capture.js" => (JS, include_bytes!("../../capture.js")),
+        "/inputs.js" => (JS, include_bytes!("../../inputs.js")),
+        "/commands.js" => (JS, include_bytes!("../../commands.js")),
+        "/links.js" => (JS, include_bytes!("../../links.js")),
+        "/playlist.js" => (JS, include_bytes!("../../playlist.js")),
+        "/audio.js" => (JS, include_bytes!("../../audio.js")),
+        "/timeline.js" => (JS, include_bytes!("../../timeline.js")),
+        "/screens.js" => (JS, include_bytes!("../../screens.js")),
+        "/live-controls.js" => (JS, include_bytes!("../../live-controls.js")),
+        "/classic-locale.js" => (JS, include_bytes!("../../classic-locale.js")),
+        "/style.css" => ("text/css; charset=utf-8", include_bytes!("../../style.css")),
+        "/studio.css" => (
+            "text/css; charset=utf-8",
+            include_bytes!("../../studio.css"),
+        ),
+        "/timeline.css" => (
+            "text/css; charset=utf-8",
+            include_bytes!("../../timeline.css"),
+        ),
+        "/transform.css" => (
+            "text/css; charset=utf-8",
+            include_bytes!("../../transform.css"),
+        ),
+        "/theme.css" => ("text/css; charset=utf-8", include_bytes!("../../theme.css")),
+        "/classic-locale.css" => (
+            "text/css; charset=utf-8",
+            include_bytes!("../../classic-locale.css"),
+        ),
         "/viewer.js" => (JS, include_bytes!("../../viewer.js")),
         "/animation.js" => (JS, include_bytes!("../../animation.js")),
         "/feeds.js" => (JS, include_bytes!("../../feeds.js")),
@@ -518,10 +550,13 @@ async fn dispatch(app: Arc<App>, peer: SocketAddr, q: Params, req: Request) -> R
     if path == "/favicon.ico" {
         return Ok(StatusCode::NO_CONTENT.into_response());
     }
+    let operator = peer.ip().is_loopback() && q.get("admin") == Some(&app.admin);
+    if path == "/" && operator {
+        return Ok(axum::response::Html(include_str!("../../index.html")).into_response());
+    }
     if let Some((mime, data)) = asset(path) {
         return Ok(([(header::CONTENT_TYPE, mime)], data).into_response());
     }
-    let operator = peer.ip().is_loopback() && q.get("admin") == Some(&app.admin);
     if !operator
         && (q.get("key") != Some(&app.key)
             || matches!(
@@ -530,6 +565,77 @@ async fn dispatch(app: Arc<App>, peer: SocketAddr, q: Params, req: Request) -> R
             ))
     {
         return Err(StatusCode::FORBIDDEN);
+    }
+    if operator {
+        match (req.method(), path) {
+            (&Method::GET, "/project-open") => return Ok(crate::projects::open().await),
+            (&Method::POST, "/project-save") => {
+                return Ok(crate::projects::save(req.into_body()).await)
+            }
+            (&Method::GET, "/locales.json") => {
+                return Ok(Json(crate::i18n::locales()).into_response())
+            }
+            (&Method::POST, "/operator-state") => {
+                let body = to_bytes(req.into_body(), 1_048_576)
+                    .await
+                    .map_err(|_| StatusCode::PAYLOAD_TOO_LARGE)?;
+                let state: Value =
+                    serde_json::from_slice(&body).map_err(|_| StatusCode::BAD_REQUEST)?;
+                crate::remote::state(state);
+                let health = sync_health();
+                return Ok(
+                    Json(json!({"commands":crate::remote::drain(),"health":health}))
+                        .into_response(),
+                );
+            }
+            (&Method::GET, "/operator-qr") if app.lan => {
+                let ip = q.get("ip").cloned().ok_or(StatusCode::BAD_REQUEST)?;
+                if !if_addrs::get_if_addrs()
+                    .unwrap_or_default()
+                    .iter()
+                    .any(|a| a.ip().is_ipv4() && !a.ip().is_loopback() && a.ip().to_string() == ip)
+                {
+                    return Err(StatusCode::BAD_REQUEST);
+                }
+                let port = q
+                    .get("port")
+                    .and_then(|s| s.parse::<u16>().ok())
+                    .ok_or(StatusCode::BAD_REQUEST)?;
+                let url = format!("http://{ip}:{port}/remote#{}", remote_key());
+                let code =
+                    qrcode::QrCode::new(&url).map_err(|_| StatusCode::INTERNAL_SERVER_ERROR)?;
+                let name=tokio::task::spawn_blocking(move||{
+             use std::os::windows::process::CommandExt;
+             let label=std::process::Command::new("powershell.exe").creation_flags(0x08000000).env("REARENA_BIND",ip).args(["-NoProfile","-NonInteractive","-Command","[Console]::OutputEncoding=[Text.Encoding]::UTF8;$a=Get-NetIPAddress -IPAddress $env:REARENA_BIND -ErrorAction Stop|Select-Object -First 1;$p=Get-NetConnectionProfile -InterfaceIndex $a.InterfaceIndex|Select-Object -First 1;Write-Output ($p.Name+' / '+$a.InterfaceAlias)"]).output();
+             label.ok().map(|o|String::from_utf8_lossy(&o.stdout).trim().to_owned()).unwrap_or_default()
+           }).await.unwrap_or_default();
+                return Ok(Json(json!({"url":url,"network":name,"size":code.width(),"dots":code.to_colors().iter().map(|c|*c==qrcode::Color::Dark).collect::<Vec<_>>()})).into_response());
+            }
+            (&Method::POST, "/document") => {
+                let ext = q
+                    .get("ext")
+                    .filter(|e| matches!(e.as_str(), "pdf" | "pptx" | "ppsx" | "potx"))
+                    .ok_or(StatusCode::BAD_REQUEST)?
+                    .clone();
+                let input = to_bytes(req.into_body(), 256 * 1024 * 1024)
+                    .await
+                    .map_err(|_| StatusCode::PAYLOAD_TOO_LARGE)?;
+                let pages = tokio::task::spawn_blocking(move || -> Result<Vec<String>, String> {
+                    let dir = tempfile::tempdir().map_err(|e| e.to_string())?;
+                    let path = dir.path().join(format!("slides.{ext}"));
+                    std::fs::write(&path, input).map_err(|e| e.to_string())?;
+                    Ok(crate::media::import(&path)?
+                        .into_iter()
+                        .map(|(_, data)| STANDARD.encode(data))
+                        .collect())
+                })
+                .await
+                .map_err(|_| StatusCode::INTERNAL_SERVER_ERROR)?
+                .map_err(|_| StatusCode::UNPROCESSABLE_ENTITY)?;
+                return Ok(Json(pages).into_response());
+            }
+            _ => {}
+        }
     }
     if let Some(raw) = path.strip_prefix("/feed/") {
         let id = Uuid::parse_str(raw).map_err(|_| StatusCode::BAD_REQUEST)?;
