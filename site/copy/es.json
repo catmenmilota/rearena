@@ -1,0 +1,82 @@
+{
+  "title": "ReArena Studio | Vídeo en directo para varias pantallas",
+  "description": "Diseña escenas para videowalls y espectáculos en directo en Windows. Anima capas, combina vídeo y presentaciones y controla el pase desde el móvil.",
+  "skip": "Ir al contenido",
+  "features": "Funciones",
+  "compare": "Comparativa",
+  "download": "Descargar",
+  "guide": "Guía",
+  "hero": [
+    "Una escena.",
+    "Todas las pantallas."
+  ],
+  "lead": "ReArena Studio es un editor para espectáculos en directo y videowalls. Distribuye el contenido entre varias pantallas, prepara la siguiente escena y lánzala en el momento justo.",
+  "installer": "Instalador",
+  "portable": "ZIP sin instalación",
+  "editor": "Editor",
+  "stage": "Escena completa",
+  "show": "En directo",
+  "alt": [
+    "Editor de ReArena con el lienzo, las capas y la línea de tiempo de animación.",
+    "Vista de la escena completa con el contenido distribuido entre varias pantallas.",
+    "Panel de directo con la escena en emisión y la siguiente en vista previa."
+  ],
+  "workflow": "Del diseño al directo",
+  "cards": [
+    [
+      "Un lienzo para varias pantallas",
+      "Coloca los monitores según su posición real. Compensa el ancho de los marcos para que la imagen conserve su continuidad entre paneles."
+    ],
+    [
+      "Animación por parámetro",
+      "Ajusta los fotogramas clave de cada propiedad por separado. Edita las curvas de Bézier para controlar la aceleración y el frenado."
+    ],
+    [
+      "Vídeo y presentaciones",
+      "Superpón vídeos con canal alfa o elimina un fondo de color con la clave de croma. Importa archivos PDF y PPTX como diapositivas estáticas."
+    ],
+    [
+      "Control desde el móvil",
+      "Escanea el código QR para cambiar de escena o de diapositiva. También puedes abrir una salida de vídeo en el navegador de otro dispositivo."
+    ]
+  ],
+  "comparison": "Qué herramienta elegir para cada tarea",
+  "intro": "Compara las tareas que necesitas realizar antes y durante el espectáculo. La última columna indica qué puedes hacer en ReArena y cuáles son sus límites.",
+  "task": "Tarea",
+  "tool": "Herramienta",
+  "approach": "Cómo lo resuelve ReArena",
+  "rows": [
+    [
+      "Videowalls y proyección mapeada",
+      "Distribuye la escena entre pantallas rectangulares y compensa los marcos. No admite deformaciones geométricas libres para superficies irregulares."
+    ],
+    [
+      "Edición de vídeo no lineal",
+      "Ajusta los tiempos y la animación de las capas para reproducir la escena en directo. No permite exportar el montaje como archivo de vídeo."
+    ],
+    [
+      "Realización y emisión en directo",
+      "Combina cámaras y archivos de vídeo y envía el resultado a pantallas locales o de la red. No incluye emisión por RTMP."
+    ]
+  ],
+  "sources": "Documentación oficial",
+  "faq": "Preguntas frecuentes",
+  "questions": [
+    [
+      "¿Qué necesito para usar ReArena?",
+      "Un equipo con Windows de 64 bits (x64) y un controlador gráfico compatible con wgpu. El editor funciona de forma nativa y no requiere WebView2."
+    ],
+    [
+      "¿Cómo controlo el espectáculo desde el móvil?",
+      "Inicia ReArena en modo de red local, conecta el móvil a la misma red y escanea el código QR del mando. La conexión HTTP no está cifrada. Usa una red de confianza y comparte el código solo con el operador."
+    ],
+    [
+      "¿Qué precisión tiene la sincronización entre pantallas?",
+      "El objetivo es que el desfase entre salidas no supere los 100 ms. La red, la decodificación y cada pantalla influyen en el resultado. Mide el desfase real en los paneles durante el ensayo."
+    ]
+  ],
+  "get": "Descarga ReArena Studio",
+  "checksums": "Sumas de verificación",
+  "language": "Idioma",
+  "note": "Esta versión no tiene firma digital. La guía está en ruso."
+}

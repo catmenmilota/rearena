@@ -1,0 +1,1171 @@
+{
+  "Позиция X": [
+    "X position",
+    "Position X",
+    "Posición X",
+    "X 位置",
+    "الموضع X"
+  ],
+  "Позиция Y": [
+    "Y position",
+    "Position Y",
+    "Posición Y",
+    "Y 位置",
+    "الموضع Y"
+  ],
+  "Ширина": [
+    "Width",
+    "Largeur",
+    "Ancho",
+    "宽度",
+    "العرض"
+  ],
+  "Высота": [
+    "Height",
+    "Hauteur",
+    "Alto",
+    "高度",
+    "الارتفاع"
+  ],
+  "Непрозр.": [
+    "Opacity",
+    "Opacité",
+    "Opacidad",
+    "不透明度",
+    "العتامة"
+  ],
+  "Поворот": [
+    "Rotation",
+    "Rotation",
+    "Rotación",
+    "旋转",
+    "الدوران"
+  ],
+  "Тянуть влево / вправо · Shift ×10 · Alt ×0,1 · Щелчок для ввода": [
+    "Drag left or right · Shift ×10 · Alt ×0.1 · Click to type",
+    "Glisser à gauche ou à droite · Shift ×10 · Alt ×0,1 · Cliquer pour saisir",
+    "Arrastrar a izquierda o derecha · Shift ×10 · Alt ×0,1 · Clic para escribir",
+    "左右拖动 · Shift ×10 · Alt ×0.1 · 单击输入",
+    "اسحب يمينًا أو يسارًا · Shift ×10 · Alt ×0.1 · انقر للإدخال"
+  ],
+  "Фазы": [
+    "Phases",
+    "Phases",
+    "Fases",
+    "阶段",
+    "المراحل"
+  ],
+  "Вход один раз, ожидание команды, затем выход": [
+    "Play the intro once, wait for a cue, then play the outro",
+    "Lire l’entrée une fois, attendre le signal, puis lire la sortie",
+    "Reproducir la entrada una vez, esperar la orden y reproducir la salida",
+    "入场播放一次，等待指令后播放退场动画",
+    "تشغيل الدخول مرة واحدة ثم انتظار الأمر لتشغيل الخروج"
+  ],
+  "Вход": [
+    "Intro",
+    "Entrée",
+    "Entrada",
+    "入场",
+    "الدخول"
+  ],
+  " с": [
+    " s",
+    " s",
+    " s",
+    " 秒",
+    " ث"
+  ],
+  "Простой": [
+    "Idle",
+    "Attente",
+    "Espera",
+    "待机",
+    "الانتظار"
+  ],
+  "{:.2} с": [
+    "{:.2} s",
+    "{:.2} s",
+    "{:.2} s",
+    "{:.2} 秒",
+    "{:.2} ث"
+  ],
+  "Цикл": [
+    "Loop",
+    "Boucle",
+    "Bucle",
+    "循环",
+    "تكرار"
+  ],
+  "Отключите для однократного проигрывания и удержания последнего кадра": [
+    "Turn off to play once and hold the last frame",
+    "Désactiver pour lire une seule fois et garder la dernière image",
+    "Desactivar para reproducir una vez y mantener el último fotograma",
+    "关闭后仅播放一次，并停留在最后一帧",
+    "عطّل التكرار للتشغيل مرة واحدة وتثبيت الإطار الأخير"
+  ],
+  "Выход": [
+    "Outro",
+    "Sortie",
+    "Salida",
+    "退场",
+    "الخروج"
+  ],
+  "Неизвестный формат шаблона": [
+    "Unknown preset format",
+    "Format de préconfiguration inconnu",
+    "Formato de ajuste preestablecido desconocido",
+    "未知的预设格式",
+    "تنسيق الإعداد المسبق غير معروف"
+  ],
+  "Повреждены ключи {p}": [
+    "Invalid keyframes for {p}",
+    "Images clés de {p} incorrectes",
+    "Fotogramas clave de {p} no válidos",
+    "{p} 的关键帧无效",
+    "إطارات رئيسية غير صالحة للخاصية {p}"
+  ],
+  "Повреждены ручки {p}": [
+    "Invalid handles for {p}",
+    "Poignées de {p} incorrectes",
+    "Controles de {p} no válidos",
+    "{p} 的控制柄无效",
+    "مقابض غير صالحة للخاصية {p}"
+  ],
+  "Нет анимации для сохранения": [
+    "No animation to save",
+    "Aucune animation à enregistrer",
+    "No hay animación para guardar",
+    "没有可保存的动画",
+    "لا توجد حركة لحفظها"
+  ],
+  "Движение ReArena": [
+    "ReArena motion",
+    "Mouvement ReArena",
+    "Movimiento de ReArena",
+    "ReArena 动画",
+    "حركة ReArena"
+  ],
+  "Ошибка файла шаблона · {e}": [
+    "Preset file error · {e}",
+    "Erreur de fichier de préconfiguration · {e}",
+    "Error en el archivo de ajuste · {e}",
+    "预设文件错误 · {e}",
+    "خطأ في ملف الإعداد المسبق · {e}"
+  ],
+  "Сохранить движение": [
+    "Save motion",
+    "Enregistrer le mouvement",
+    "Guardar movimiento",
+    "保存动画",
+    "حفظ الحركة"
+  ],
+  "Движение.motion.json": [
+    "Motion.motion.json",
+    "Mouvement.motion.json",
+    "Movimiento.motion.json",
+    "动画.motion.json",
+    "حركة.motion.json"
+  ],
+  "Сохраните шаблон с расширением .json": [
+    "Save the preset with a .json extension",
+    "Enregistrez la préconfiguration avec l’extension .json",
+    "Guarda el ajuste con la extensión .json",
+    "请使用 .json 扩展名保存预设",
+    "احفظ الإعداد المسبق بالامتداد ‎.json"
+  ],
+  "Нет папки": [
+    "Folder not found",
+    "Dossier introuvable",
+    "No se encontró la carpeta",
+    "找不到文件夹",
+    "المجلد غير موجود"
+  ],
+  "Применить движение": [
+    "Apply motion",
+    "Appliquer le mouvement",
+    "Aplicar movimiento",
+    "应用动画",
+    "تطبيق الحركة"
+  ],
+  "Размер шаблона превышает 8 МБ": [
+    "Preset exceeds 8 MB",
+    "La préconfiguration dépasse 8 Mo",
+    "El ajuste supera los 8 MB",
+    "预设文件超过 8 MB",
+    "حجم الإعداد المسبق يتجاوز 8 ميغابايت"
+  ],
+  "Ошибка чтения шаблона": [
+    "Could not read preset",
+    "Lecture de la préconfiguration impossible",
+    "No se pudo leer el ajuste",
+    "无法读取预设",
+    "تعذّرت قراءة الإعداد المسبق"
+  ],
+  "Шаблон сохранён": [
+    "Preset saved",
+    "Préconfiguration enregistrée",
+    "Ajuste guardado",
+    "预设已保存",
+    "تم حفظ الإعداد المسبق"
+  ],
+  "Движение применено": [
+    "Motion applied",
+    "Mouvement appliqué",
+    "Movimiento aplicado",
+    "已应用动画",
+    "تم تطبيق الحركة"
+  ],
+  "Выбор слоя изменился. Откройте шаблон снова": [
+    "Layer selection changed. Open the preset again.",
+    "Le calque sélectionné a changé. Rouvrez la préconfiguration.",
+    "Cambió la capa seleccionada. Vuelve a abrir el ajuste.",
+    "所选图层已更改。请重新打开预设。",
+    "تغيّرت الطبقة المحددة. افتح الإعداد المسبق مجددًا."
+  ],
+  "Движение": [
+    "Motion",
+    "Mouvement",
+    "Movimiento",
+    "动画",
+    "الحركة"
+  ],
+  "Сохранить шаблон…": [
+    "Save preset…",
+    "Enregistrer la préconfiguration…",
+    "Guardar ajuste…",
+    "保存预设…",
+    "حفظ إعداد مسبق…"
+  ],
+  "Применить шаблон…": [
+    "Apply preset…",
+    "Appliquer une préconfiguration…",
+    "Aplicar ajuste…",
+    "应用预设…",
+    "تطبيق إعداد مسبق…"
+  ],
+  "В начало": [
+    "Go to start",
+    "Aller au début",
+    "Ir al inicio",
+    "跳到开头",
+    "الانتقال إلى البداية"
+  ],
+  "Назад на кадр": [
+    "Previous frame",
+    "Image précédente",
+    "Fotograma anterior",
+    "上一帧",
+    "الإطار السابق"
+  ],
+  "Пуск / пауза · Пробел": [
+    "Play / pause · Space",
+    "Lecture / pause · Espace",
+    "Reproducir / pausar · Espacio",
+    "播放 / 暂停 · 空格键",
+    "تشغيل / إيقاف مؤقت · مفتاح المسافة"
+  ],
+  "Вперёд на кадр": [
+    "Next frame",
+    "Image suivante",
+    "Fotograma siguiente",
+    "下一帧",
+    "الإطار التالي"
+  ],
+  "В конец": [
+    "Go to end",
+    "Aller à la fin",
+    "Ir al final",
+    "跳到结尾",
+    "الانتقال إلى النهاية"
+  ],
+  "Предыдущий ключ": [
+    "Previous keyframe",
+    "Image clé précédente",
+    "Fotograma clave anterior",
+    "上一个关键帧",
+    "الإطار الرئيسي السابق"
+  ],
+  "◇ Ключ": [
+    "◇ Keyframe",
+    "◇ Image clé",
+    "◇ Fotograma clave",
+    "◇ 关键帧",
+    "◇ إطار رئيسي"
+  ],
+  "Записать все параметры слоя": [
+    "Set keyframes for all layer properties",
+    "Créer des images clés pour toutes les propriétés du calque",
+    "Crear fotogramas clave para todas las propiedades de la capa",
+    "为图层的所有属性设置关键帧",
+    "تعيين إطارات رئيسية لجميع خصائص الطبقة"
+  ],
+  "Удалить выделение или совпадающие ключи слоя": [
+    "Delete selected keyframes or the layer’s keyframes at this time",
+    "Supprimer les images clés sélectionnées ou celles du calque à cet instant",
+    "Eliminar los fotogramas clave seleccionados o los de la capa en este instante",
+    "删除选中的关键帧或该图层当前时刻的关键帧",
+    "حذف الإطارات الرئيسية المحددة أو إطارات الطبقة الرئيسية في هذا الموضع"
+  ],
+  "Следующий ключ": [
+    "Next keyframe",
+    "Image clé suivante",
+    "Fotograma clave siguiente",
+    "下一个关键帧",
+    "الإطار الرئيسي التالي"
+  ],
+  "Интерполяция после выбранных ключей": [
+    "Interpolation after selected keyframes",
+    "Interpolation après les images clés sélectionnées",
+    "Interpolación tras los fotogramas clave seleccionados",
+    "所选关键帧之后的插值方式",
+    "الاستيفاء بعد الإطارات الرئيسية المحددة"
+  ],
+  "Линейная": [
+    "Linear",
+    "Linéaire",
+    "Lineal",
+    "线性",
+    "خطي"
+  ],
+  "Удержание": [
+    "Hold",
+    "Maintien",
+    "Mantener",
+    "保持",
+    "تثبيت"
+  ],
+  "Безье": [
+    "Bézier",
+    "Bézier",
+    "Bézier",
+    "贝塞尔",
+    "بيزيه"
+  ],
+  "Удалить ключи": [
+    "Delete keyframes",
+    "Supprimer les images clés",
+    "Eliminar fotogramas clave",
+    "删除关键帧",
+    "حذف الإطارات الرئيسية"
+  ],
+  "Снять выделение": [
+    "Deselect",
+    "Désélectionner",
+    "Deseleccionar",
+    "取消选择",
+    "إلغاء التحديد"
+  ],
+  "Уменьшить масштаб": [
+    "Zoom out",
+    "Zoom arrière",
+    "Alejar",
+    "缩小",
+    "تصغير"
+  ],
+  "Вписать шкалу": [
+    "Fit timeline",
+    "Ajuster la chronologie",
+    "Ajustar línea de tiempo",
+    "适配时间轴",
+    "ملاءمة المخطط الزمني"
+  ],
+  "Увеличить масштаб": [
+    "Zoom in",
+    "Zoom avant",
+    "Acercar",
+    "放大",
+    "تكبير"
+  ],
+  "Прокрутить время": [
+    "Scroll timeline",
+    "Faire défiler la chronologie",
+    "Desplazar línea de tiempo",
+    "滚动时间轴",
+    "تمرير المخطط الزمني"
+  ],
+  "Дорожки  /  25 к/с": [
+    "Tracks  /  25 fps",
+    "Pistes  /  25 i/s",
+    "Pistas  /  25 fps",
+    "轨道  /  25 帧/秒",
+    "المسارات  /  25 إطارًا/ث"
+  ],
+  "Простой · цикл": [
+    "Idle · loop",
+    "Attente · boucle",
+    "Espera · bucle",
+    "待机 · 循环",
+    "انتظار · تكرار"
+  ],
+  "Добавьте слой для анимации": [
+    "Add a layer to animate",
+    "Ajoutez un calque à animer",
+    "Añade una capa para animarla",
+    "请添加需要动画的图层",
+    "أضف طبقة لتحريكها"
+  ],
+  "График и интерполяция": [
+    "Graph and interpolation",
+    "Graphique et interpolation",
+    "Gráfico e interpolación",
+    "曲线图和插值",
+    "الرسم البياني والاستيفاء"
+  ],
+  "Выключить анимацию и сохранить текущее значение": [
+    "Disable animation and keep the current value",
+    "Désactiver l’animation et conserver la valeur actuelle",
+    "Desactivar la animación y conservar el valor actual",
+    "关闭动画并保留当前值",
+    "تعطيل الحركة والاحتفاظ بالقيمة الحالية"
+  ],
+  "Включить анимацию": [
+    "Enable animation",
+    "Activer l’animation",
+    "Activar animación",
+    "启用动画",
+    "تفعيل الحركة"
+  ],
+  "Добавить / удалить ключ": [
+    "Add / remove keyframe",
+    "Ajouter / supprimer une image clé",
+    "Añadir / quitar fotograma clave",
+    "添加 / 删除关键帧",
+    "إضافة / إزالة إطار رئيسي"
+  ],
+  "Для кривой нужны два ключа": [
+    "A curve needs two keyframes",
+    "Une courbe nécessite deux images clés",
+    "La curva requiere dos fotogramas clave",
+    "曲线需要两个关键帧",
+    "يتطلب المنحنى إطارين رئيسيين"
+  ],
+  "{:.2}  →  {:.2} с": [
+    "{:.2}  →  {:.2} s",
+    "{:.2}  →  {:.2} s",
+    "{:.2}  →  {:.2} s",
+    "{:.2}  →  {:.2} 秒",
+    "{:.2}  ←  {:.2} ث"
+  ],
+  "Сбросить ручки": [
+    "Reset handles",
+    "Réinitialiser les poignées",
+    "Restablecer controles",
+    "重置控制柄",
+    "إعادة ضبط المقابض"
+  ],
+  "Параметры слоя": [
+    "Layer properties",
+    "Propriétés du calque",
+    "Propiedades de la capa",
+    "图层属性",
+    "خصائص الطبقة"
+  ],
+  "Показать / скрыть": [
+    "Show / hide",
+    "Afficher / masquer",
+    "Mostrar / ocultar",
+    "显示 / 隐藏",
+    "إظهار / إخفاء"
+  ],
+  "Слой": [
+    "Layer",
+    "Calque",
+    "Capa",
+    "图层",
+    "طبقة"
+  ],
+  "Добавить ключ": [
+    "Add keyframe",
+    "Ajouter une image clé",
+    "Añadir fotograma clave",
+    "添加关键帧",
+    "إضافة إطار رئيسي"
+  ],
+  "Удалить ключ": [
+    "Delete keyframe",
+    "Supprimer l’image clé",
+    "Eliminar fotograma clave",
+    "删除关键帧",
+    "حذف الإطار الرئيسي"
+  ],
+  "Вся сцена": [
+    "Full scene",
+    "Scène entière",
+    "Escena completa",
+    "场景全览",
+    "المشهد الكامل"
+  ],
+  "Слои": [
+    "Layers",
+    "Calques",
+    "Capas",
+    "图层",
+    "الطبقات"
+  ],
+  "Расставить экраны": [
+    "Arrange screens",
+    "Disposer les écrans",
+    "Organizar pantallas",
+    "排列屏幕",
+    "ترتيب الشاشات"
+  ],
+  "Вписать": [
+    "Fit",
+    "Ajuster",
+    "Ajustar",
+    "适配",
+    "ملاءمة"
+  ],
+  "{time:.2} с": [
+    "{time:.2} s",
+    "{time:.2} s",
+    "{time:.2} s",
+    "{time:.2} 秒",
+    "{time:.2} ث"
+  ],
+  "В редактор": [
+    "Back to editor",
+    "Retour à l’éditeur",
+    "Volver al editor",
+    "返回编辑器",
+    "العودة إلى المحرر"
+  ],
+  "Экран": [
+    "Screen",
+    "Écran",
+    "Pantalla",
+    "屏幕",
+    "شاشة"
+  ],
+  "Нет слоёв · Ctrl+V для вставки": [
+    "No layers · Ctrl+V to paste",
+    "Aucun calque · Ctrl+V pour coller",
+    "Sin capas · Ctrl+V para pegar",
+    "暂无图层 · 按 Ctrl+V 粘贴",
+    "لا توجد طبقات · Ctrl+V للصق"
+  ],
+  "Связанная копия": [
+    "Linked copy",
+    "Copie liée",
+    "Copia vinculada",
+    "关联副本",
+    "نسخة مرتبطة"
+  ],
+  "Общее полотно": [
+    "Shared canvas",
+    "Canevas partagé",
+    "Lienzo compartido",
+    "共享画布",
+    "لوحة مشتركة"
+  ],
+  "Независимый слой": [
+    "Independent layer",
+    "Calque indépendant",
+    "Capa independiente",
+    "独立图层",
+    "طبقة مستقلة"
+  ],
+  "Связать экраны": [
+    "Link screens",
+    "Lier les écrans",
+    "Vincular pantallas",
+    "关联屏幕",
+    "ربط الشاشات"
+  ],
+  "Растянуть на экраны": [
+    "Span screens",
+    "Étendre sur les écrans",
+    "Extender entre pantallas",
+    "跨屏铺满",
+    "تمديد عبر الشاشات"
+  ],
+  "Дублировать со связью": [
+    "Duplicate with link",
+    "Dupliquer avec liaison",
+    "Duplicar con vínculo",
+    "创建关联副本",
+    "إنشاء نسخة مرتبطة"
+  ],
+  "Разорвать связь": [
+    "Unlink",
+    "Dissocier",
+    "Desvincular",
+    "取消关联",
+    "إلغاء الربط"
+  ],
+  "Ctrl+C / Ctrl+X / Ctrl+V\nКопировать, вырезать, вставить": [
+    "Ctrl+C / Ctrl+X / Ctrl+V\nCopy, cut, paste",
+    "Ctrl+C / Ctrl+X / Ctrl+V\nCopier, couper, coller",
+    "Ctrl+C / Ctrl+X / Ctrl+V\nCopiar, cortar, pegar",
+    "Ctrl+C / Ctrl+X / Ctrl+V\n复制、剪切、粘贴",
+    "Ctrl+C / Ctrl+X / Ctrl+V\nنسخ، قص، لصق"
+  ],
+  "Экран {} · X {:.0}   Y {:.0}": [
+    "Screen {} · X {:.0}   Y {:.0}",
+    "Écran {} · X {:.0}   Y {:.0}",
+    "Pantalla {} · X {:.0}   Y {:.0}",
+    "屏幕 {} · X {:.0}   Y {:.0}",
+    "الشاشة {} · X {:.0}   Y {:.0}"
+  ],
+  "Копия": [
+    "Copy",
+    "Copie",
+    "Copia",
+    "复制",
+    "نسخ"
+  ],
+  "Перенос": [
+    "Move",
+    "Déplacement",
+    "Mover",
+    "移动",
+    "نقل"
+  ],
+  "Перенос отменён. Отпустите слой над экраном.": [
+    "Move canceled. Drop the layer onto a screen.",
+    "Déplacement annulé. Déposez le calque sur un écran.",
+    "Movimiento cancelado. Suelta la capa sobre una pantalla.",
+    "已取消移动。请将图层放到屏幕上。",
+    "أُلغي النقل. أفلت الطبقة فوق شاشة."
+  ],
+  "Перетащите экран · Alt отключает привязку": [
+    "Drag a screen · Alt disables snapping",
+    "Glisser un écran · Alt désactive le magnétisme",
+    "Arrastrar pantalla · Alt desactiva el ajuste",
+    "拖动屏幕 · 按住 Alt 关闭吸附",
+    "اسحب الشاشة · Alt لتعطيل المحاذاة التلقائية"
+  ],
+  "Перенос мышью · Ctrl копирует · Shift объединяет · Колесо меняет масштаб": [
+    "Drag to move · Ctrl to copy · Shift to span · Wheel to zoom",
+    "Glisser pour déplacer · Ctrl pour copier · Shift pour étendre · Molette pour zoomer",
+    "Arrastrar para mover · Ctrl para copiar · Shift para extender · Rueda para zoom",
+    "拖动以移动 · Ctrl 复制 · Shift 跨屏 · 滚轮缩放",
+    "اسحب للنقل · Ctrl للنسخ · Shift للتمديد · العجلة للتكبير والتصغير"
+  ],
+  "Связанные копии созданы": [
+    "Linked copies created",
+    "Copies liées créées",
+    "Copias vinculadas creadas",
+    "已创建关联副本",
+    "تم إنشاء النسخ المرتبطة"
+  ],
+  "Общее полотно создано": [
+    "Shared canvas created",
+    "Canevas partagé créé",
+    "Lienzo compartido creado",
+    "已创建共享画布",
+    "تم إنشاء اللوحة المشتركة"
+  ],
+  "Копия добавлена": [
+    "Copy added",
+    "Copie ajoutée",
+    "Copia añadida",
+    "已添加副本",
+    "تمت إضافة نسخة"
+  ],
+  "Связь разорвана": [
+    "Unlinked",
+    "Liaison supprimée",
+    "Vínculo eliminado",
+    "已取消关联",
+    "تم إلغاء الربط"
+  ],
+  "Слой перемещён": [
+    "Layer moved",
+    "Calque déplacé",
+    "Capa movida",
+    "已移动图层",
+    "تم نقل الطبقة"
+  ],
+  "Не удалось перенести слой. Проверьте выбранные экраны.": [
+    "Could not move the layer. Check the selected screens.",
+    "Déplacement du calque impossible. Vérifiez les écrans sélectionnés.",
+    "No se pudo mover la capa. Comprueba las pantallas seleccionadas.",
+    "无法移动图层。请检查所选屏幕。",
+    "تعذّر نقل الطبقة. تحقّق من الشاشات المحددة."
+  ],
+  "Комментарий": [
+    "Comment",
+    "Commentaire",
+    "Comentario",
+    "批注",
+    "تعليق"
+  ],
+  "Виден только в редакторе": [
+    "Visible only in the editor",
+    "Visible uniquement dans l’éditeur",
+    "Visible solo en el editor",
+    "仅在编辑器中可见",
+    "يظهر في المحرر فقط"
+  ],
+  "Сохранить": [
+    "Save",
+    "Enregistrer",
+    "Guardar",
+    "保存",
+    "حفظ"
+  ],
+  "Отмена": [
+    "Cancel",
+    "Annuler",
+    "Cancelar",
+    "取消",
+    "إلغاء"
+  ],
+  "Удалить": [
+    "Delete",
+    "Supprimer",
+    "Eliminar",
+    "删除",
+    "حذف"
+  ],
+  "Убрать": [
+    "Remove",
+    "Retirer",
+    "Quitar",
+    "移除",
+    "إزالة"
+  ],
+  "Щёлкните для заметки  ·  Esc — отмена": [
+    "Click to add a note  ·  Esc to cancel",
+    "Cliquer pour ajouter une note  ·  Échap pour annuler",
+    "Clic para añadir una nota  ·  Esc para cancelar",
+    "单击添加备注  ·  Esc 取消",
+    "انقر لإضافة ملاحظة  ·  Esc للإلغاء"
+  ],
+  "Enter — применить  ·  Esc — отменить": [
+    "Enter to apply  ·  Esc to cancel",
+    "Entrée pour appliquer  ·  Échap pour annuler",
+    "Intro para aplicar  ·  Esc para cancelar",
+    "Enter 应用  ·  Esc 取消",
+    "Enter للتطبيق  ·  Esc للإلغاء"
+  ],
+  "Пульт с телефона": [
+    "Phone remote",
+    "Télécommande mobile",
+    "Control desde el móvil",
+    "手机遥控",
+    "التحكم بالهاتف"
+  ],
+  "Скопировать адрес пульта": [
+    "Copy remote URL",
+    "Copier le lien de la télécommande",
+    "Copiar enlace del control remoto",
+    "复制遥控器链接",
+    "نسخ رابط التحكم"
+  ],
+  "Ссылка управления скопирована. Передайте только оператору.": [
+    "Remote link copied. Share it only with the operator.",
+    "Lien de la télécommande copié. Transmettez-le uniquement à l’opérateur.",
+    "Enlace de control copiado. Compártelo solo con el operador.",
+    "已复制遥控器链接。仅与操作员分享。",
+    "نُسخ رابط التحكم. شاركه مع المشغّل فقط."
+  ],
+  "Показать QR и адрес": [
+    "Show QR code and URL",
+    "Afficher le code QR et le lien",
+    "Mostrar código QR y enlace",
+    "显示二维码和链接",
+    "عرض رمز QR والرابط"
+  ],
+  "Окна показа": [
+    "Output windows",
+    "Fenêtres de sortie",
+    "Ventanas de salida",
+    "输出窗口",
+    "نوافذ الإخراج"
+  ],
+  "Эфир": [
+    "Live",
+    "Direct",
+    "En directo",
+    "现场播出",
+    "البث المباشر"
+  ],
+  "Тестовая сетка": [
+    "Test grid",
+    "Grille de test",
+    "Cuadrícula de prueba",
+    "测试网格",
+    "شبكة الاختبار"
+  ],
+  "Замер задержки": [
+    "Measure latency",
+    "Mesurer la latence",
+    "Medir latencia",
+    "测量延迟",
+    "قياس التأخير"
+  ],
+  "Тест активен на всех локальных выходах. Для возврата выберите «Эфир».": [
+    "Testing all local outputs. Select Live to return.",
+    "Test en cours sur toutes les sorties locales. Sélectionnez Direct pour revenir.",
+    "Prueba activa en todas las salidas locales. Selecciona «En directo» para volver.",
+    "正在测试所有本地输出。选择“现场播出”即可返回。",
+    "الاختبار جارٍ على جميع المخارج المحلية. اختر «البث المباشر» للعودة."
+  ],
+  "Снимите обе полосы одной камерой. Укажите частоту съёмки и разницу номеров кадров начала импульса B − A.": [
+    "Film both bars with one camera. Enter the recording frame rate and the difference between the flash onset frame numbers, B − A.",
+    "Filmez les deux bandes avec la même caméra. Indiquez la cadence de prise de vue et la différence entre les numéros des premières images du flash, B − A.",
+    "Graba ambas barras con una cámara. Indica la frecuencia de grabación y la diferencia entre los números de fotograma en que empieza el destello, B − A.",
+    "用同一台摄像机拍摄两条色带。输入拍摄帧率以及两次闪光起始帧的帧号差值 B − A。",
+    "صوّر الشريطين بكاميرا واحدة. أدخل معدل إطارات التصوير والفرق بين رقمي إطاري بداية الوميض ‎B − A‎."
+  ],
+  "Камера, к/с": [
+    "Camera fps",
+    "Caméra, i/s",
+    "Cámara, fps",
+    "拍摄帧率",
+    "الكاميرا، إطار/ث"
+  ],
+  "Δ кадров": [
+    "Δ frames",
+    "Δ images",
+    "Δ fotogramas",
+    "帧数差",
+    "فرق الإطارات"
+  ],
+  "B − A = {:+.2} мс": [
+    "B − A = {:+.2} ms",
+    "B − A = {:+.2} ms",
+    "B − A = {:+.2} ms",
+    "B − A = {:+.2} 毫秒",
+    "B − A = {:+.2} مللي ثانية"
+  ],
+  "Шаг {:.2} мс": [
+    "Step {:.2} ms",
+    "Pas de {:.2} ms",
+    "Paso de {:.2} ms",
+    "步长 {:.2} 毫秒",
+    "الخطوة {:.2} مللي ثانية"
+  ],
+  "Выход {}": [
+    "Output {}",
+    "Sortie {}",
+    "Salida {}",
+    "输出 {}",
+    "المخرج {}"
+  ],
+  "В окне": [
+    "Windowed",
+    "Fenêtré",
+    "En ventana",
+    "窗口模式",
+    "في نافذة"
+  ],
+  "На весь экран": [
+    "Full screen",
+    "Plein écran",
+    "Pantalla completa",
+    "全屏",
+    "ملء الشاشة"
+  ],
+  "Открыть окно": [
+    "Open window",
+    "Ouvrir une fenêtre",
+    "Abrir ventana",
+    "打开窗口",
+    "فتح نافذة"
+  ],
+  "Скопировать ссылку": [
+    "Copy link",
+    "Copier le lien",
+    "Copiar enlace",
+    "复制链接",
+    "نسخ الرابط"
+  ],
+  "Ссылка выхода {} скопирована": [
+    "Link to output {} copied",
+    "Lien de la sortie {} copié",
+    "Enlace de la salida {} copiado",
+    "已复制输出 {} 的链接",
+    "نُسخ رابط المخرج {}"
+  ],
+  "Ссылка теста": [
+    "Test link",
+    "Lien de test",
+    "Enlace de prueba",
+    "测试链接",
+    "رابط الاختبار"
+  ],
+  "Ссылка на тест скопирована. Пробел на приёмнике вернёт эфир.": [
+    "Test link copied. Press Space on the receiver to return to live output.",
+    "Lien de test copié. Appuyez sur Espace sur le récepteur pour revenir au direct.",
+    "Enlace de prueba copiado. Pulsa Espacio en el receptor para volver al directo.",
+    "已复制测试链接。在接收端按空格键即可返回现场播出。",
+    "نُسخ رابط الاختبار. اضغط على مفتاح المسافة في جهاز الاستقبال للعودة إلى البث المباشر."
+  ],
+  "Выход {} · сетка": [
+    "Output {} · grid",
+    "Sortie {} · grille",
+    "Salida {} · cuadrícula",
+    "输出 {} · 网格",
+    "المخرج {} · الشبكة"
+  ],
+  "Панель": [
+    "Panel",
+    "Panneau",
+    "Panel",
+    "面板",
+    "لوحة"
+  ],
+  "Компенсация стыка, пиксели полотна": [
+    "Bezel compensation in canvas pixels",
+    "Compensation des bordures en pixels du canevas",
+    "Compensación de marcos en píxeles del lienzo",
+    "边框补偿（画布像素）",
+    "تعويض الحواف ببكسلات اللوحة"
+  ],
+  "＋ Ещё панель этого выхода": [
+    "＋ Add panel to this output",
+    "＋ Ajouter un panneau à cette sortie",
+    "＋ Añadir panel a esta salida",
+    "＋ 为此输出添加面板",
+    "＋ إضافة لوحة لهذا المخرج"
+  ],
+  "Показ перекроет монитор пульта. Продолжить?": [
+    "The output will cover the operator’s monitor. Continue?",
+    "La sortie recouvrira l’écran de l’opérateur. Continuer ?",
+    "La salida cubrirá el monitor del operador. ¿Continuar?",
+    "输出将覆盖操作员的显示器。是否继续？",
+    "سيغطي العرض شاشة المشغّل. هل تريد المتابعة؟"
+  ],
+  "Запустить на пульте": [
+    "Show on operator monitor",
+    "Afficher sur l’écran de l’opérateur",
+    "Mostrar en el monitor del operador",
+    "在操作员显示器上播放",
+    "العرض على شاشة المشغّل"
+  ],
+  "Закрыть все": [
+    "Close all",
+    "Tout fermer",
+    "Cerrar todo",
+    "全部关闭",
+    "إغلاق الكل"
+  ],
+  "Выход {} · {} · панель {}": [
+    "Output {} · {} · panel {}",
+    "Sortie {} · {} · panneau {}",
+    "Salida {} · {} · panel {}",
+    "输出 {} · {} · 面板 {}",
+    "المخرج {} · {} · اللوحة {}"
+  ],
+  "В окно": [
+    "Exit full screen",
+    "Quitter le plein écran",
+    "Salir de pantalla completa",
+    "退出全屏",
+    "الخروج من ملء الشاشة"
+  ],
+  "Закрыть": [
+    "Close",
+    "Fermer",
+    "Cerrar",
+    "关闭",
+    "إغلاق"
+  ],
+  "Браузерные приёмники · {}": [
+    "Browser receivers · {}",
+    "Récepteurs web · {}",
+    "Receptores web · {}",
+    "浏览器接收端 · {}",
+    "مستقبلات المتصفح · {}"
+  ],
+  "ReArena · Выход {}": [
+    "ReArena · Output {}",
+    "ReArena · Sortie {}",
+    "ReArena · Salida {}",
+    "ReArena · 输出 {}",
+    "ReArena · المخرج {}"
+  ],
+  "ReArena · Дисплей": [
+    "ReArena · Display",
+    "ReArena · Écran",
+    "ReArena · Pantalla",
+    "ReArena · 显示器",
+    "ReArena · الشاشة"
+  ],
+  "UTC    /    Выход {}    /    Панель {}": [
+    "UTC    /    Output {}    /    Panel {}",
+    "UTC    /    Sortie {}    /    Panneau {}",
+    "UTC    /    Salida {}    /    Panel {}",
+    "UTC    /    输出 {}    /    面板 {}",
+    "UTC    /    المخرج {}    /    اللوحة {}"
+  ],
+  "Ошибка создания QR": [
+    "Could not create QR code",
+    "Création du code QR impossible",
+    "No se pudo crear el código QR",
+    "无法生成二维码",
+    "تعذّر إنشاء رمز QR"
+  ],
+  "Определение сети…": [
+    "Detecting network…",
+    "Détection du réseau…",
+    "Detectando red…",
+    "正在检测网络…",
+    "جارٍ اكتشاف الشبكة…"
+  ],
+  "Адаптер  {name}": [
+    "Adapter  {name}",
+    "Adaptateur  {name}",
+    "Adaptador  {name}",
+    "网络适配器  {name}",
+    "محوّل الشبكة  {name}"
+  ],
+  "Пульт оператора": [
+    "Operator remote",
+    "Télécommande de l’opérateur",
+    "Control del operador",
+    "操作员遥控器",
+    "وحدة تحكم المشغّل"
+  ],
+  "Сеть  ·  {}": [
+    "Network  ·  {}",
+    "Réseau  ·  {}",
+    "Red  ·  {}",
+    "网络  ·  {}",
+    "الشبكة  ·  {}"
+  ],
+  "Подключите телефон к этой сети и отсканируйте код. Ссылка действует до закрытия ReArena.": [
+    "Connect your phone to this network and scan the code. The link works until you close ReArena.",
+    "Connectez votre téléphone à ce réseau et scannez le code. Le lien reste valide jusqu’à la fermeture de ReArena.",
+    "Conecta el móvil a esta red y escanea el código. El enlace funciona hasta que cierres ReArena.",
+    "将手机连接到此网络并扫描二维码。链接在关闭 ReArena 前有效。",
+    "وصّل هاتفك بهذه الشبكة وامسح الرمز ضوئيًا. يبقى الرابط صالحًا حتى إغلاق ReArena."
+  ],
+  "Не показывайте этот код зрителям.": [
+    "Keep this code out of the audience’s view.",
+    "Ne montrez pas ce code au public.",
+    "No muestres este código al público.",
+    "请勿向观众展示此二维码。",
+    "لا تعرض هذا الرمز للجمهور."
+  ],
+  "Отключён": [
+    "Disconnected",
+    "Déconnecté",
+    "Desconectado",
+    "已断开",
+    "غير متصل"
+  ],
+  "Дисплей отключён. Назначьте выход повторно.": [
+    "Display disconnected. Reassign the output.",
+    "Écran déconnecté. Réaffectez la sortie.",
+    "Pantalla desconectada. Vuelve a asignar la salida.",
+    "显示器已断开，请重新分配输出。",
+    "انقطع اتصال الشاشة. أعد تعيين المخرج."
+  ],
+  "Сначала назначьте дисплеи": [
+    "Assign displays first",
+    "Affectez d’abord les écrans",
+    "Asigna primero las pantallas",
+    "请先分配显示器",
+    "عيّن الشاشات أولًا"
+  ],
+  "Монитор недоступен. Обновите список.": [
+    "Monitor unavailable. Refresh the list.",
+    "Moniteur indisponible. Actualisez la liste.",
+    "Monitor no disponible. Actualiza la lista.",
+    "显示器不可用。请刷新列表。",
+    "الشاشة غير متاحة. حدّث القائمة."
+  ],
+  "Выбран один монитор для разных выходов": [
+    "The same monitor is assigned to multiple outputs",
+    "Le même moniteur est affecté à plusieurs sorties",
+    "Se asignó el mismo monitor a varias salidas",
+    "同一台显示器分配给了多个输出",
+    "تم تعيين الشاشة نفسها لعدة مخارج"
+  ],
+  "Открыто окон — {}": [
+    "Open windows · {}",
+    "Fenêtres ouvertes · {}",
+    "Ventanas abiertas · {}",
+    "已打开窗口 · {}",
+    "النوافذ المفتوحة · {}"
+  ],
+  "Нет доступных дисплеев": [
+    "No displays available",
+    "Aucun écran disponible",
+    "No hay pantallas disponibles",
+    "没有可用的显示器",
+    "لا توجد شاشات متاحة"
+  ],
+  "Пульт": [
+    "Operator",
+    "Opérateur",
+    "Operador",
+    "操作员",
+    "المشغّل"
+  ],
+  "Основной": [
+    "Primary",
+    "Principal",
+    "Principal",
+    "主显示器",
+    "رئيسي"
+  ],
+  "Обновить": [
+    "Refresh",
+    "Actualiser",
+    "Actualizar",
+    "刷新",
+    "تحديث"
+  ],
+  "Показать номера": [
+    "Show numbers",
+    "Afficher les numéros",
+    "Mostrar números",
+    "显示编号",
+    "عرض الأرقام"
+  ],
+  "Распределить": [
+    "Distribute",
+    "Répartir",
+    "Distribuir",
+    "自动分配",
+    "توزيع"
+  ],
+  "Запустить назначенные": [
+    "Start assigned outputs",
+    "Lancer les sorties affectées",
+    "Iniciar salidas asignadas",
+    "启动已分配的输出",
+    "تشغيل المخارج المعيّنة"
+  ],
+  "Выберите выход и щёлкните монитор на схеме. Esc в окне показа вернёт его в оконный режим.": [
+    "Select an output and click a monitor in the layout. Press Esc in the output window to exit full screen.",
+    "Sélectionnez une sortie et cliquez sur un moniteur du schéma. Appuyez sur Échap dans la fenêtre de sortie pour quitter le plein écran.",
+    "Selecciona una salida y haz clic en un monitor del esquema. Pulsa Esc en la ventana de salida para salir de pantalla completa.",
+    "选择输出，然后单击布局中的显示器。在输出窗口中按 Esc 退出全屏。",
+    "اختر مخرجًا وانقر على شاشة في المخطط. اضغط على Esc في نافذة العرض للخروج من ملء الشاشة."
+  ],
+  "Адрес для браузера": [
+    "Browser URL",
+    "Adresse pour le navigateur",
+    "URL para el navegador",
+    "浏览器地址",
+    "عنوان المتصفح"
+  ],
+  "Передавайте ссылку только в доверенной сети.": [
+    "Only share this link on a trusted network.",
+    "Partagez ce lien uniquement sur un réseau de confiance.",
+    "Comparte este enlace solo en una red de confianza.",
+    "仅在可信网络中分享此链接。",
+    "شارك الرابط عبر شبكة موثوقة فقط."
+  ],
+  "Нет сетевого адреса. Доступен только этот ПК.": [
+    "No network address. Only this computer can connect.",
+    "Aucune adresse réseau. Seul cet ordinateur peut se connecter.",
+    "Sin dirección de red. Solo puede conectarse este equipo.",
+    "没有网络地址。仅本机可连接。",
+    "لا يوجد عنوان شبكة. يمكن الاتصال من هذا الكمبيوتر فقط."
+  ],
+  "Локальный режим. Для других ПК запустите ReArena.exe с ключом --lan.": [
+    "Local mode. To connect other computers, launch ReArena.exe with --lan.",
+    "Mode local. Pour connecter d’autres ordinateurs, lancez ReArena.exe avec --lan.",
+    "Modo local. Para conectar otros equipos, inicia ReArena.exe con --lan.",
+    "本地模式。如需连接其他电脑，请使用 --lan 参数启动 ReArena.exe。",
+    "الوضع المحلي. لتوصيل أجهزة أخرى شغّل ReArena.exe باستخدام ‎--lan‎."
+  ]
+}

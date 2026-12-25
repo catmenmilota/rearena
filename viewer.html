@@ -1,0 +1,18 @@
+<!doctype html>
+<html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ReArena</title>
+<style>
+body{background:black;color:#eee;margin:0;font:14px "Segoe UI",sans-serif}
+canvas{width:100vw;height:100vh;object-fit:contain;display:block}
+#controls{position:fixed;inset:15px 15px auto;display:flex;flex-wrap:wrap;gap:8px;align-items:start}
+button,#toast{font:inherit;padding:10px 15px;background:#26292d;color:white;border:1px solid #444;border-radius:4px}
+button{cursor:pointer}
+:fullscreen button{display:none}
+:fullscreen{cursor:none}
+</style>
+<canvas id="live"></canvas>
+<div id="controls"><button id="full"></button><div id="toast" role="status" hidden></div></div>
+<script type="module" src="/viewer.js"></script>
+</html>

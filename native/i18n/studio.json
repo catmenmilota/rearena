@@ -1,0 +1,688 @@
+{
+ "Ошибка сериализации": [
+  "Serialization error",
+  "Erreur de sérialisation",
+  "Error de serialización",
+  "序列化错误",
+  "خطأ في تسلسل البيانات"
+ ],
+ "wgpu недоступен": [
+  "wgpu unavailable",
+  "wgpu indisponible",
+  "wgpu no disponible",
+  "wgpu 不可用",
+  "wgpu غير متاح"
+ ],
+ "Проект ReArena": [
+  "ReArena project",
+  "Projet ReArena",
+  "Proyecto ReArena",
+  "ReArena 项目",
+  "مشروع ReArena"
+ ],
+ "Открытие отменено": [
+  "Open cancelled",
+  "Ouverture annulée",
+  "Apertura cancelada",
+  "已取消打开",
+  "أُلغي الفتح"
+ ],
+ "Сохранить проект": [
+  "Save project",
+  "Enregistrer le projet",
+  "Guardar proyecto",
+  "保存项目",
+  "حفظ المشروع"
+ ],
+ "Проект.arena": [
+  "Project.arena",
+  "Projet.arena",
+  "Proyecto.arena",
+  "项目.arena",
+  "مشروع.arena"
+ ],
+ "Сохранение отменено": [
+  "Save cancelled",
+  "Enregistrement annulé",
+  "Guardado cancelado",
+  "已取消保存",
+  "أُلغي الحفظ"
+ ],
+ "Дождитесь завершения операции": [
+  "Wait for the operation to finish",
+  "Attendez la fin de l’opération",
+  "Espera a que termine la operación",
+  "请等待操作完成",
+  "انتظر حتى تكتمل العملية"
+ ],
+ "Поместите Guide.html рядом с программой": [
+  "Place Guide.html next to the executable",
+  "Placez Guide.html dans le dossier du programme",
+  "Coloca Guide.html en la carpeta del programa",
+  "请将 Guide.html 放在程序所在目录",
+  "ضع Guide.html في مجلد البرنامج"
+ ],
+ "В эфире · {} · экранов {}": [
+  "Live · {} · screens {}",
+  "En direct · {} · écrans {}",
+  "En directo · {} · pantallas {}",
+  "直播中 · {} · 屏幕数 {}",
+  "على الهواء · {} · عدد الشاشات {}"
+ ],
+ "{} · копия": [
+  "{} · copy",
+  "{} · copie",
+  "{} · copia",
+  "{} · 副本",
+  "{} · نسخة"
+ ],
+ "Сцена {}": [
+  "Scene {}",
+  "Scène {}",
+  "Escena {}",
+  "场景 {}",
+  "مشهد {}"
+ ],
+ "Фигура": [
+  "Shape",
+  "Forme",
+  "Forma",
+  "形状",
+  "شكل"
+ ],
+ "Ваш текст": [
+  "Your text",
+  "Votre texte",
+  "Tu texto",
+  "输入文字",
+  "نصك هنا"
+ ],
+ "Слой скопирован": [
+  "Layer copied",
+  "Calque copié",
+  "Capa copiada",
+  "图层已复制",
+  "تم نسخ الطبقة"
+ ],
+ "Открыт {}": [
+  "Opened {}",
+  "Ouverture de {}",
+  "Se abrió {}",
+  "已打开 {}",
+  "تم فتح {}"
+ ],
+ "Проект сохранён": [
+  "Project saved",
+  "Projet enregistré",
+  "Proyecto guardado",
+  "项目已保存",
+  "تم حفظ المشروع"
+ ],
+ "Отменить": [
+  "Undo",
+  "Annuler",
+  "Deshacer",
+  "撤销",
+  "تراجع"
+ ],
+ "Повторить": [
+  "Redo",
+  "Rétablir",
+  "Rehacer",
+  "重做",
+  "إعادة"
+ ],
+ "Сохранить": [
+  "Save",
+  "Enregistrer",
+  "Guardar",
+  "保存",
+  "حفظ"
+ ],
+ "Экраны · {}": [
+  "Screens · {}",
+  "Écrans · {}",
+  "Pantallas · {}",
+  "屏幕 · {}",
+  "الشاشات · {}"
+ ],
+ "Сценарий": [
+  "Show",
+  "Conduite",
+  "Guion",
+  "演出流程",
+  "العرض"
+ ],
+ "Редактор": [
+  "Editor",
+  "Éditeur",
+  "Editor",
+  "编辑器",
+  "المحرر"
+ ],
+ "Вся сцена в эфир": [
+  "Take entire scene live",
+  "Diffuser toute la scène",
+  "Emitir toda la escena",
+  "播出整个场景",
+  "بث المشهد بالكامل"
+ ],
+ "Запустить все экраны текущей сцены на назначенных выходах": [
+  "Send every screen of the current scene to its assigned output",
+  "Diffuser chaque écran de la scène en cours sur la sortie attribuée",
+  "Enviar cada pantalla de la escena actual a su salida asignada",
+  "将当前场景中的所有屏幕发送到各自指定的输出",
+  "عرض كل شاشة من المشهد الحالي على المخرج المخصص لها"
+ ],
+ "Проекты": [
+  "Projects",
+  "Projets",
+  "Proyectos",
+  "项目",
+  "المشاريع"
+ ],
+ "Отключить тест": [
+  "End test",
+  "Arrêter le test",
+  "Finalizar prueba",
+  "停止测试",
+  "إنهاء الاختبار"
+ ],
+ "Локально": [
+  "Local",
+  "Local",
+  "Local",
+  "本地",
+  "محلي"
+ ],
+ "+   Новый проект": [
+  "+   New project",
+  "+   Nouveau projet",
+  "+   Nuevo proyecto",
+  "+   新建项目",
+  "+   مشروع جديد"
+ ],
+ "Открыть файл .arena…": [
+  "Open .arena file…",
+  "Ouvrir un fichier .arena…",
+  "Abrir archivo .arena…",
+  "打开 .arena 文件…",
+  "فتح ملف ‎.arena…"
+ ],
+ "Демонстрация · Орбита": [
+  "Demo · Orbit",
+  "Démo · Orbite",
+  "Demo · Órbita",
+  "演示 · 轨道",
+  "عرض تجريبي · المدار"
+ ],
+ "Вернуться в редактор": [
+  "Back to editor",
+  "Retour à l’éditeur",
+  "Volver al editor",
+  "返回编辑器",
+  "العودة إلى المحرر"
+ ],
+ "Руководство   F1": [
+  "User guide   F1",
+  "Guide   F1",
+  "Guía   F1",
+  "使用指南   F1",
+  "الدليل   F1"
+ ],
+ "Для пульта на телефоне запустите ReArena в режиме локальной сети.": [
+  "Start ReArena in LAN mode to use your phone as a remote.",
+  "Lancez ReArena en mode réseau local pour utiliser la télécommande sur votre téléphone.",
+  "Inicia ReArena en modo de red local para controlar el programa desde el teléfono.",
+  "请以局域网模式启动 ReArena，以便使用手机遥控。",
+  "شغّل ReArena في وضع الشبكة المحلية للتحكم من الهاتف."
+ ],
+ "Экраны и сеть": [
+  "Screens and network",
+  "Écrans et réseau",
+  "Pantallas y red",
+  "屏幕与网络",
+  "الشاشات والشبكة"
+ ],
+ "Есть несохранённые изменения": [
+  "Unsaved changes",
+  "Modifications non enregistrées",
+  "Cambios sin guardar",
+  "有未保存的更改",
+  "توجد تغييرات غير محفوظة"
+ ],
+ "Продолжить без сохранения проекта?": [
+  "Continue without saving the project?",
+  "Continuer sans enregistrer le projet ?",
+  "¿Continuar sin guardar el proyecto?",
+  "不保存项目并继续吗？",
+  "هل تريد المتابعة دون حفظ المشروع؟"
+ ],
+ "Отмена": [
+  "Cancel",
+  "Annuler",
+  "Cancelar",
+  "取消",
+  "إلغاء"
+ ],
+ "Сохранить…": [
+  "Save…",
+  "Enregistrer…",
+  "Guardar…",
+  "保存…",
+  "حفظ…"
+ ],
+ "Продолжить без сохранения": [
+  "Continue without saving",
+  "Continuer sans enregistrer",
+  "Continuar sin guardar",
+  "不保存并继续",
+  "المتابعة دون حفظ"
+ ],
+ "Вырезать слой\tCtrl+X": [
+  "Cut layer\tCtrl+X",
+  "Couper le calque\tCtrl+X",
+  "Cortar capa\tCtrl+X",
+  "剪切图层\tCtrl+X",
+  "قص الطبقة\tCtrl+X"
+ ],
+ "Копировать слой\tCtrl+C": [
+  "Copy layer\tCtrl+C",
+  "Copier le calque\tCtrl+C",
+  "Copiar capa\tCtrl+C",
+  "复制图层\tCtrl+C",
+  "نسخ الطبقة\tCtrl+C"
+ ],
+ "Вставить слой\tCtrl+V": [
+  "Paste layer\tCtrl+V",
+  "Coller le calque\tCtrl+V",
+  "Pegar capa\tCtrl+V",
+  "粘贴图层\tCtrl+V",
+  "لصق الطبقة\tCtrl+V"
+ ],
+ "Вся сцена": [
+  "Entire scene",
+  "Scène entière",
+  "Escena completa",
+  "整个场景",
+  "المشهد بالكامل"
+ ],
+ "Новый проект": [
+  "New project",
+  "Nouveau projet",
+  "Nuevo proyecto",
+  "新建项目",
+  "مشروع جديد"
+ ],
+ "Открыть файл…": [
+  "Open file…",
+  "Ouvrir un fichier…",
+  "Abrir archivo…",
+  "打开文件…",
+  "فتح ملف…"
+ ],
+ "Сохранить\tCtrl+S": [
+  "Save\tCtrl+S",
+  "Enregistrer\tCtrl+S",
+  "Guardar\tCtrl+S",
+  "保存\tCtrl+S",
+  "حفظ\tCtrl+S"
+ ],
+ "Все проекты": [
+  "All projects",
+  "Tous les projets",
+  "Todos los proyectos",
+  "所有项目",
+  "جميع المشاريع"
+ ],
+ "Отменить\tCtrl+Z": [
+  "Undo\tCtrl+Z",
+  "Annuler\tCtrl+Z",
+  "Deshacer\tCtrl+Z",
+  "撤销\tCtrl+Z",
+  "تراجع\tCtrl+Z"
+ ],
+ "Повторить\tCtrl+Shift+Z": [
+  "Redo\tCtrl+Shift+Z",
+  "Rétablir\tCtrl+Shift+Z",
+  "Rehacer\tCtrl+Shift+Z",
+  "重做\tCtrl+Shift+Z",
+  "إعادة\tCtrl+Shift+Z"
+ ],
+ "Свободная трансформация\tCtrl+T": [
+  "Free transform\tCtrl+T",
+  "Transformation manuelle\tCtrl+T",
+  "Transformación libre\tCtrl+T",
+  "自由变换\tCtrl+T",
+  "تحويل حر\tCtrl+T"
+ ],
+ "Источники и захват…": [
+  "Sources and capture…",
+  "Sources et capture…",
+  "Fuentes y captura…",
+  "来源与采集…",
+  "المصادر والالتقاط…"
+ ],
+ "Добавить медиа…": [
+  "Add media…",
+  "Ajouter un média…",
+  "Añadir archivo multimedia…",
+  "添加媒体…",
+  "إضافة وسائط…"
+ ],
+ "Добавить текст": [
+  "Add text",
+  "Ajouter du texte",
+  "Añadir texto",
+  "添加文字",
+  "إضافة نص"
+ ],
+ "Добавить прямоугольник": [
+  "Add rectangle",
+  "Ajouter un rectangle",
+  "Añadir rectángulo",
+  "添加矩形",
+  "إضافة مستطيل"
+ ],
+ "Дублировать слой\tCtrl+J": [
+  "Duplicate layer\tCtrl+J",
+  "Dupliquer le calque\tCtrl+J",
+  "Duplicar capa\tCtrl+J",
+  "创建图层副本\tCtrl+J",
+  "تكرار الطبقة\tCtrl+J"
+ ],
+ "Переместить выше": [
+  "Move up",
+  "Monter",
+  "Subir",
+  "上移",
+  "تحريك لأعلى"
+ ],
+ "Переместить ниже": [
+  "Move down",
+  "Descendre",
+  "Bajar",
+  "下移",
+  "تحريك لأسفل"
+ ],
+ "Показать / скрыть": [
+  "Show / hide",
+  "Afficher / masquer",
+  "Mostrar / ocultar",
+  "显示 / 隐藏",
+  "إظهار / إخفاء"
+ ],
+ "Удалить слой\tDelete": [
+  "Delete layer\tDelete",
+  "Supprimer le calque\tDelete",
+  "Eliminar capa\tDelete",
+  "删除图层\tDelete",
+  "حذف الطبقة\tDelete"
+ ],
+ "Увеличить\tCtrl++": [
+  "Zoom in\tCtrl++",
+  "Zoom avant\tCtrl++",
+  "Acercar\tCtrl++",
+  "放大\tCtrl++",
+  "تكبير\tCtrl++"
+ ],
+ "Уменьшить\tCtrl+−": [
+  "Zoom out\tCtrl+−",
+  "Zoom arrière\tCtrl+−",
+  "Alejar\tCtrl+−",
+  "缩小\tCtrl+−",
+  "تصغير\tCtrl+−"
+ ],
+ "Вписать в окно\tCtrl+0": [
+  "Fit in window\tCtrl+0",
+  "Adapter à la fenêtre\tCtrl+0",
+  "Ajustar a la ventana\tCtrl+0",
+  "适合窗口\tCtrl+0",
+  "ملاءمة للنافذة\tCtrl+0"
+ ],
+ "Масштаб 100%\tCtrl+1": [
+  "Zoom 100%\tCtrl+1",
+  "Zoom 100 %\tCtrl+1",
+  "Zoom al 100 %\tCtrl+1",
+  "缩放至 100%\tCtrl+1",
+  "تكبير 100%\tCtrl+1"
+ ],
+ "Направляющие\tCtrl+;": [
+  "Guides\tCtrl+;",
+  "Repères\tCtrl+;",
+  "Guías\tCtrl+;",
+  "参考线\tCtrl+;",
+  "خطوط الإرشاد\tCtrl+;"
+ ],
+ "Очистить направляющие": [
+  "Clear guides",
+  "Effacer les repères",
+  "Borrar guías",
+  "清除参考线",
+  "مسح خطوط الإرشاد"
+ ],
+ "Добавить комментарий": [
+  "Add comment",
+  "Ajouter un commentaire",
+  "Añadir comentario",
+  "添加批注",
+  "إضافة تعليق"
+ ],
+ "Настроить вывод…": [
+  "Configure output…",
+  "Configurer la sortie…",
+  "Configurar salida…",
+  "设置输出…",
+  "إعداد المخرج…"
+ ],
+ "Руководство ReArena\tF1": [
+  "ReArena user guide\tF1",
+  "Guide ReArena\tF1",
+  "Guía de ReArena\tF1",
+  "ReArena 使用指南\tF1",
+  "دليل ReArena\tF1"
+ ],
+ "&Файл": [
+  "&File",
+  "&Fichier",
+  "&Archivo",
+  "文件(&F)",
+  "&ملف"
+ ],
+ "&Правка": [
+  "&Edit",
+  "&Édition",
+  "&Edición",
+  "编辑(&E)",
+  "&تحرير"
+ ],
+ "&Слой": [
+  "&Layer",
+  "&Calque",
+  "&Capa",
+  "图层(&L)",
+  "&طبقة"
+ ],
+ "&Вид": [
+  "&View",
+  "&Affichage",
+  "&Ver",
+  "视图(&V)",
+  "&عرض"
+ ],
+ "Спр&авка": [
+  "&Help",
+  "Ai&de",
+  "A&yuda",
+  "帮助(&H)",
+  "م&ساعدة"
+ ],
+ "Добавить ключи слоя": [
+  "Add layer keyframes",
+  "Ajouter des images clés au calque",
+  "Añadir fotogramas clave de la capa",
+  "添加图层关键帧",
+  "إضافة إطارات مفتاحية للطبقة"
+ ],
+ "Пуск / пауза\tПробел": [
+  "Play / pause\tSpace",
+  "Lecture / pause\tEspace",
+  "Reproducir / pausar\tEspacio",
+  "播放 / 暂停\t空格",
+  "تشغيل / إيقاف مؤقت\tمسافة"
+ ],
+ "Добавить ключ": [
+  "Add keyframe",
+  "Ajouter une image clé",
+  "Añadir fotograma clave",
+  "添加关键帧",
+  "إضافة إطار مفتاحي"
+ ],
+ "Удалить ключ в этой позиции": [
+  "Delete keyframe here",
+  "Supprimer l’image clé ici",
+  "Eliminar fotograma clave aquí",
+  "删除此处的关键帧",
+  "حذف الإطار المفتاحي هنا"
+ ],
+ "Добавить экран": [
+  "Add screen",
+  "Ajouter un écran",
+  "Añadir pantalla",
+  "添加屏幕",
+  "إضافة شاشة"
+ ],
+ "Удалить экран…": [
+  "Delete screen…",
+  "Supprimer l’écran…",
+  "Eliminar pantalla…",
+  "删除屏幕…",
+  "حذف الشاشة…"
+ ],
+ "Добавить сцену": [
+  "Add scene",
+  "Ajouter une scène",
+  "Añadir escena",
+  "添加场景",
+  "إضافة مشهد"
+ ],
+ "Копировать сцену": [
+  "Copy scene",
+  "Copier la scène",
+  "Copiar escena",
+  "复制场景",
+  "نسخ المشهد"
+ ],
+ "Удалить сцену…": [
+  "Delete scene…",
+  "Supprimer la scène…",
+  "Eliminar escena…",
+  "删除场景…",
+  "حذف المشهد…"
+ ],
+ "Демонстрация": [
+  "Demo",
+  "Démo",
+  "Demostración",
+  "演示",
+  "عرض تجريبي"
+ ],
+ "Предыдущий шаг\t←": [
+  "Previous cue\t←",
+  "Étape précédente\t←",
+  "Paso anterior\t←",
+  "上一步\t←",
+  "الخطوة السابقة\t←"
+ ],
+ "Следующий шаг\t→": [
+  "Next cue\t→",
+  "Étape suivante\t→",
+  "Paso siguiente\t→",
+  "下一步\t→",
+  "الخطوة التالية\t→"
+ ],
+ "В эфир\tПробел": [
+  "Go live\tSpace",
+  "Diffuser\tEspace",
+  "Emitir\tEspacio",
+  "播出\t空格",
+  "بث مباشر\tمسافة"
+ ],
+ "Затемнить": [
+  "Blackout",
+  "Écran noir",
+  "Fundido a negro",
+  "黑场",
+  "تعتيم"
+ ],
+ "Вырезать\tCtrl+X": [
+  "Cut\tCtrl+X",
+  "Couper\tCtrl+X",
+  "Cortar\tCtrl+X",
+  "剪切\tCtrl+X",
+  "قص\tCtrl+X"
+ ],
+ "Копировать\tCtrl+C": [
+  "Copy\tCtrl+C",
+  "Copier\tCtrl+C",
+  "Copiar\tCtrl+C",
+  "复制\tCtrl+C",
+  "نسخ\tCtrl+C"
+ ],
+ "Вставить\tCtrl+V": [
+  "Paste\tCtrl+V",
+  "Coller\tCtrl+V",
+  "Pegar\tCtrl+V",
+  "粘贴\tCtrl+V",
+  "لصق\tCtrl+V"
+ ],
+ "Выделить всё\tCtrl+A": [
+  "Select all\tCtrl+A",
+  "Tout sélectionner\tCtrl+A",
+  "Seleccionar todo\tCtrl+A",
+  "全选\tCtrl+A",
+  "تحديد الكل\tCtrl+A"
+ ],
+ "Не удалось запустить ReArena. Проверьте графический драйвер.\n{e}": [
+  "Could not start ReArena. Check your graphics driver.\n{e}",
+  "Impossible de démarrer ReArena. Vérifiez le pilote graphique.\n{e}",
+  "No se pudo iniciar ReArena. Comprueba el controlador de gráficos.\n{e}",
+  "无法启动 ReArena。请检查显卡驱动程序。\n{e}",
+  "تعذر تشغيل ReArena. تحقق من برنامج تشغيل بطاقة الرسوميات.\n{e}"
+ ],
+ "Нет порта": [
+  "Missing port",
+  "Port manquant",
+  "Falta el puerto",
+  "未指定端口",
+  "المنفذ غير محدد"
+ ],
+ "Нет пути": [
+  "Missing path",
+  "Chemin manquant",
+  "Falta la ruta",
+  "未指定路径",
+  "المسار غير محدد"
+ ],
+ "Неизвестный параметр запуска": [
+  "Unknown startup option",
+  "Option de lancement inconnue",
+  "Opción de inicio desconocida",
+  "未知启动参数",
+  "خيار تشغيل غير معروف"
+ ],
+ "Файл .arena не найден": [
+  ".arena file not found",
+  "Fichier .arena introuvable",
+  "No se encontró el archivo .arena",
+  "找不到 .arena 文件",
+  "لم يتم العثور على ملف ‎.arena"
+ ],
+ "Сервер не запустился": [
+  "Server failed to start",
+  "Échec du démarrage du serveur",
+  "No se pudo iniciar el servidor",
+  "服务器启动失败",
+  "تعذر تشغيل الخادم"
+ ]
+}

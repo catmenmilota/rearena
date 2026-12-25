@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#191b1e">
+<title>ReArena · Пульт</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;font:15px/1.35 "Segoe UI",system-ui,sans-serif;background:#191b1e;color:#eef1f6;--blue:#69bcff;--green:#73dba8;--red:#ff7664;--line:#3a3e45}
+body{margin:0 auto;padding:0 12px max(22px,env(safe-area-inset-bottom));max-width:980px}
+header,.pair,.row,.station,.cue{display:flex;align-items:center;gap:8px}
+header{min-height:58px;flex-wrap:wrap;padding-block:5px;justify-content:space-between}
+header b{font-size:19px;letter-spacing:-.7px}
+header b:before{content:"";display:inline-block;width:28px;height:17px;margin-inline-end:8px;transform:skew(-20deg);background:repeating-linear-gradient(90deg,var(--blue) 0 7px,transparent 7px 10px)}
+#network{color:var(--red);font-size:13px;text-align:end}
+#network:before{content:"";display:inline-block;width:7px;height:7px;background:currentColor;border-radius:50%;margin-inline-end:6px}
+#network.ok{color:var(--green)}
+main{display:grid;grid-template-columns:1fr;gap:12px}
+section,.station{min-width:0;background:#25282d;border:1px solid #34383e;border-radius:6px;padding:12px}
+h2,.caption{font-size:11px;text-transform:uppercase;letter-spacing:1.2px;font-weight:650;color:#a6afbb}
+h2{margin:0 0 10px}
+.pair{align-items:stretch}
+.pair>div{flex:1;background:#1a1d21;padding:10px;border-top:2px solid currentColor}
+.pair>div:first-child{color:var(--red)}
+.pair>div:last-child{color:var(--green)}
+.caption{color:inherit}
+.value{font-size:clamp(17px,3vw,26px);font-weight:600;line-height:1.15;display:block;margin:6px 0;color:#f5f6fa;overflow-wrap:anywhere}
+button,select{min-width:0;border:1px solid transparent;border-radius:4px;padding:10px;color:inherit;background:#393d44;font:inherit;min-height:48px;cursor:pointer;touch-action:manipulation}
+button:active{filter:brightness(.82)}
+button:disabled,select:disabled{opacity:.42;cursor:default}
+button:focus-visible,select:focus-visible{outline:2px solid var(--blue)}
+.row{margin-top:10px}
+.row>*{flex:1}
+#go{flex:2.6;background:var(--green);font-weight:750;color:#112a21;font-size:19px;min-height:68px}
+.arrow{font-size:24px;min-height:68px}
+#black{background:#121417;color:var(--red);border-color:#945148;font-weight:620}
+#notes{white-space:pre-wrap;overflow-wrap:anywhere;color:#f4e3b4;margin:0}
+#feedback{font-size:13px;color:#b8c5d6;min-height:20px;margin-top:8px}
+#feedback.warn{color:#ffc266}
+#cues{display:grid;gap:4px;max-height:48vh;overflow-y:auto;overscroll-behavior:contain}
+.cue{background:#30333a;text-align:start;overflow-wrap:anywhere}
+.cue b{color:#aab5c5;min-width:26px;font:14px Consolas,monospace}
+.cue[aria-current=true]{background:#284f73;border-color:var(--blue)}
+.cue[aria-current=true] b{color:var(--blue)}
+.station{margin-top:12px;flex-wrap:wrap}
+.station h2{flex-basis:100%;margin-bottom:2px}
+.station select{flex:1;background:#1b1e22}
+.station button{flex:2;background:#306896}
+small{display:block;color:#9da6b4;margin:8px 0;overflow-wrap:anywhere}
+[hidden]{display:none}
+@media(min-width:710px){main{grid-template-columns:1.1fr 1fr;align-items:start}.left{position:sticky;top:10px}#cues{max-height:72vh}}
+@media(max-width:365px){body{padding-inline:7px}section{padding:9px}button{padding:7px}}
+#language{font-size:13px;min-height:36px;padding:5px;max-width:38vw}
+[dir=rtl] h2,[dir=rtl] .caption{letter-spacing:normal}
+.pair>div{min-width:0}
+.row button{overflow-wrap:anywhere}
+</style>
+<header><b dir="ltr">ReArena</b><select id="language" data-aria="Язык" dir="ltr"><option value="ru">Русский</option><option value="en">English</option><option value="fr">Français</option><option value="es">Español</option><option value="zh">简体中文</option><option value="ar">العربية</option></select><div id="network" role="status" data-i18n="Подключение">Подключение</div></header>
+<main>
+<div class="left">
+<section>
+<div class="pair">
+<div><span class="caption" data-i18n="В эфире">В эфире</span><strong class="value" id="live" dir="auto">—</strong></div>
+<div><span class="caption" data-i18n="Подготовка">Подготовка</span><strong class="value" id="prepared" dir="auto">—</strong></div>
+</div>
+<div class="row"><button disabled data-command="prev" class="arrow" data-aria="Предыдущий шаг">←</button><button disabled id="go" data-command="go" data-i18n="В эфир">В эфир</button><button disabled data-command="next" class="arrow" data-aria="Следующий шаг">→</button></div>
+<div class="row"><button disabled data-command="exit" data-i18n="С выходом">С выходом</button><button disabled id="black" data-command="black" data-i18n="Затемнить">Затемнить</button></div>
+<div id="feedback" aria-live="polite" data-i18n="Ожидание данных пульта…">Ожидание данных пульта…</div>
+</section>
+<section style="margin-top:12px"><h2 data-i18n="Презентация в эфире">Презентация в эфире</h2>
+<div class="row"><button disabled data-command="slide-prev" data-i18n="‹ Слайд">‹ Слайд</button><button disabled data-command="slide-next" data-i18n="Слайд ›">Слайд ›</button></div></section>
+<section hidden id="videos" style="margin-top:12px"></section>
+<section id="notesBox" hidden style="margin-top:12px"><h2 data-i18n="Заметки">Заметки</h2><p id="notes" dir="auto"></p></section>
+</div>
+<section><h2><span data-i18n="Сценарий">Сценарий</span> · <span id="counter" dir="ltr">—</span></h2><div id="cues"></div><small data-i18n="Нажмите шаг для подготовки. В эфир он выйдет по отдельной команде.">Нажмите шаг для подготовки. В эфир он выйдет по отдельной команде.</small></section>
+</main>
+<div class="station"><h2 data-i18n="Вывод на это устройство">Вывод на это устройство</h2><select disabled id="output" data-aria="Выберите экран"></select><button disabled id="view" data-i18n="Открыть экран ↗">Открыть экран ↗</button></div>
+<small data-i18n="Выход откроется в новой вкладке без органов управления. Ссылку пульта передавайте только оператору.">Выход откроется в новой вкладке без органов управления. Ссылку пульта передавайте только оператору.</small>
+<script>
+(()=>{
+'use strict'
+const $=id=>document.getElementById(id)
+const token=location.hash.slice(1).replace(/^key=/,'')
+const auth={Authorization:'Bearer '+token}
+let state,online=false,busy=false,polling=false,listKey='',timer=0,lastSent=0
+const translations={
+ "Язык":["Language","Langue","Idioma","语言","اللغة"],
+ "Пульт":["Remote","Télécommande","Control remoto","遥控器","جهاز التحكم"],
+ "Подключение":["Connecting","Connexion en cours","Conectando","正在连接","جارٍ الاتصال"],
+ "В эфире":["Live","En direct","En directo","正在播出","على الهواء"],
+ "Подготовка":["Preview","Aperçu","Vista previa","预备","معاينة"],
+ "Предыдущий шаг":["Previous cue","Étape précédente","Paso anterior","上一步","الخطوة السابقة"],
+ "Следующий шаг":["Next cue","Étape suivante","Paso siguiente","下一步","الخطوة التالية"],
+ "В эфир":["Go live","Diffuser","Emitir","播出","بث مباشر"],
+ "С выходом":["Play exit first","Avec animation de sortie","Con salida animada","先播放退场动画","بث بعد حركة الخروج"],
+ "Затемнить":["Blackout","Écran noir","Fundido a negro","黑场","تعتيم"],
+ "Ожидание данных пульта…":["Waiting for the console…","En attente de la console…","Esperando datos de la consola…","正在等待控制台数据…","بانتظار بيانات لوحة التحكم…"],
+ "Презентация в эфире":["Live presentation","Présentation en direct","Presentación en directo","当前演示文稿","العرض التقديمي المباشر"],
+ "‹ Слайд":["‹ Slide","‹ Diapo","‹ Diapositiva","‹ 上一页","‹ شريحة"],
+ "Слайд ›":["Slide ›","Diapo ›","Diapositiva ›","下一页 ›","شريحة ›"],
+ "Заметки":["Notes","Notes","Notas","备注","الملاحظات"],
+ "Сценарий":["Show","Conduite","Guion","演出流程","العرض"],
+ "Нажмите шаг для подготовки. В эфир он выйдет по отдельной команде.":["Tap a cue to prepare it. Use Go live to put it on air.","Touchez une étape pour la préparer. Appuyez sur Diffuser pour la mettre à l’antenne.","Toca un paso para prepararlo. Pulsa Emitir para ponerlo en directo.","点按步骤进行预备，再点按“播出”即可上线。","اضغط على خطوة لتحضيرها ثم اضغط على «بث مباشر» لعرضها."],
+ "Вывод на это устройство":["Output on this device","Sortie sur cet appareil","Salida en este dispositivo","在此设备上显示","العرض على هذا الجهاز"],
+ "Выберите экран":["Select screen","Choisir un écran","Elegir pantalla","选择屏幕","اختر شاشة"],
+ "Открыть экран ↗":["Open screen ↗","Ouvrir l’écran ↗","Abrir pantalla ↗","打开屏幕 ↗","فتح الشاشة ↖"],
+ "Выход откроется в новой вкладке без органов управления. Ссылку пульта передавайте только оператору.":["The output opens in a new tab without controls. Share the remote link only with the operator.","La sortie s’ouvre dans un nouvel onglet sans commandes. Réservez le lien de la télécommande à l’opérateur.","La salida se abrirá en una pestaña nueva sin controles. Comparte el enlace de control solo con el operador.","输出将在无控制按钮的新标签页中打开。遥控链接仅限操作员使用。","سيفتح المخرج في علامة تبويب جديدة دون عناصر التحكم. لا تشارك رابط التحكم إلا مع المشغّل."],
+ "Пауза":["Pause","Pause","Pausa","暂停","إيقاف مؤقت"],
+ "Пуск":["Play","Lecture","Reproducir","播放","تشغيل"],
+ "С начала":["Restart","Recommencer","Reiniciar","从头播放","من البداية"],
+ "Стоп":["Stop","Arrêt","Detener","停止","إيقاف"],
+ "Чёрный экран":["Black screen","Écran noir","Pantalla negra","黑屏","شاشة سوداء"],
+ "Нет шага":["No cue","Aucune étape","Sin paso","无步骤","لا توجد خطوة"],
+ "Нет шагов":["No cues","Aucune étape","Sin pasos","无步骤","لا توجد خطوات"],
+ "Выход":["Output","Sortie","Salida","输出","المخرج"],
+ "Пульт готов":["Remote ready","Télécommande prête","Control listo","遥控器已就绪","التحكم جاهز"],
+ "На связи":["Connected","Connecté","Conectado","已连接","متصل"],
+ "Нет ключа":["Missing key","Clé manquante","Falta la clave","缺少密钥","المفتاح مفقود"],
+ "Откройте полную ссылку управления из ReArena.":["Open the full control link from ReArena.","Ouvrez le lien complet de la télécommande fourni par ReArena.","Abre el enlace de control completo de ReArena.","请打开 ReArena 提供的完整遥控链接。","افتح رابط التحكم الكامل من ReArena."],
+ "Нет доступа":["Access denied","Accès refusé","Acceso denegado","拒绝访问","تم رفض الوصول"],
+ "Получите новую ссылку на пульте оператора.":["Get a new link from the operator console.","Obtenez un nouveau lien sur la console de l’opérateur.","Obtén un enlace nuevo en la consola del operador.","请从操作台获取新链接。","احصل على رابط جديد من لوحة المشغّل."],
+ "Нет связи":["Disconnected","Déconnecté","Desconectado","已断开连接","غير متصل"],
+ "Проверьте сеть и состояние ReArena. Команды не накапливаются.":["Check the network and ReArena. Commands are not queued.","Vérifiez le réseau et ReArena. Les commandes ne sont pas mises en attente.","Comprueba la red y ReArena. Las órdenes no se guardan en cola.","请检查网络和 ReArena 的运行状态。指令不会排队。","تحقق من الشبكة وحالة ReArena. لن تُحفظ الأوامر في قائمة انتظار."],
+ "Команда передана · проверьте эфир":["Command sent · check the live output","Commande envoyée · vérifiez la diffusion","Orden enviada · comprueba la emisión","指令已发送 · 请检查播出画面","أُرسل الأمر · تحقق من البث"],
+ "Нет подтверждения. Проверьте эфир перед повтором.":["No confirmation. Check the live output before retrying.","Aucune confirmation. Vérifiez la diffusion avant de réessayer.","Sin confirmación. Comprueba la emisión antes de volver a intentarlo.","未收到确认。重试前请检查播出画面。","لم يصل تأكيد. تحقق من البث قبل المحاولة مجددًا."]
+}
+const languages=['ru','en','fr','es','zh','ar']
+const preferred=[new URLSearchParams(location.search).get('lang'),...(navigator.languages||[]),navigator.language]
+let language=preferred.map(code=>code?.toLowerCase().split(/[-_]/)[0]).find(code=>languages.includes(code))||'en'
+const t=key=>translations[key]?.[languages.indexOf(language)-1]??key
+function direction(){
+ document.documentElement.lang=language
+ document.documentElement.dir=language==='ar'?'rtl':'ltr'
+}
+function localize(){
+ direction()
+ document.title='ReArena · '+t('Пульт')
+ $('language').value=language
+ for(const el of document.querySelectorAll('[data-i18n]'))el.textContent=t(el.dataset.i18n)
+ for(const el of document.querySelectorAll('[data-aria]'))el.setAttribute('aria-label',t(el.dataset.aria))
+ document.querySelector('[data-command="prev"]').textContent=language==='ar'?'→':'←'
+ document.querySelector('[data-command="next"]').textContent=language==='ar'?'←':'→'
+ if(state){
+  titles(state)
+  for(const [i,opt] of [...$('output').options].entries())opt.textContent=t('Выход')+' '+(i+1)
+ }
+}
+$('language').onchange=e=>{
+ language=e.target.value
+ const url=new URL(location.href)
+ url.searchParams.set('lang',language)
+ history.replaceState(null,'',url)
+ localize()
+}
+localize()
+function note(text,warn=false){
+ $('feedback').dataset.i18n=text
+ $('feedback').textContent=t(text)
+ $('feedback').classList.toggle('warn',warn)
+}
+function updateButtons(){
+ for(const button of document.querySelectorAll('button[data-command]')){
+  const cmd=button.dataset.command
+  button.disabled=!online||busy||(cmd==='prev'&&state.index<=0)||(cmd==='next'&&state.index+1>=state.cues.length)||
+   (!state.cues.length&&['exit','go'].includes(cmd))
+ }
+ $('output').disabled=$('view').disabled=!online||!state?.viewer||!$('output').options.length
+}
+function connected(ok,text){
+ online=ok
+ $('network').dataset.i18n=text
+ $('network').textContent=t(text)
+ $('network').classList.toggle('ok',ok)
+ updateButtons()
+}
+function titles(s){
+ $('live').textContent=s.live||t('Чёрный экран')
+ $('prepared').textContent=s.prepared||t('Нет шага')
+ $('counter').textContent=s.cues.length?(s.index+1)+' / '+s.cues.length:t('Нет шагов')
+}
+function render(s){
+ const panel=$('videos')
+ if(JSON.stringify(s.videos)!==JSON.stringify(state?.videos)){
+ panel.replaceChildren()
+ panel.hidden=!s.videos?.length
+ for(const v of s.videos||[]){
+ const h=document.createElement('h2');h.dir='auto';h.textContent=v.name
+ const row=document.createElement('div');row.className='row'
+ for(const [cmd,label] of [v.playing?['pause','Пауза']:['play','Пуск'],['restart','С начала'],['stop','Стоп']]){
+ const b=document.createElement('button');b.dataset.i18n=label;b.textContent=t(label);b.dataset.command='media '+cmd+' '+v.token;row.append(b)
+ }
+ panel.append(h,row)
+ }
+ }
+ state=s
+ titles(s)
+ $('notesBox').hidden=!s.notes
+ $('notes').textContent=s.notes||''
+ const key=JSON.stringify(s.cues)
+ if(key!==listKey){
+  listKey=key
+  $('cues').replaceChildren(...s.cues.map((name,i)=>{
+   const button=document.createElement('button')
+   button.className='cue'
+   button.dataset.command='cue '+i
+   const label=document.createElement('b')
+   label.textContent=String(i+1).padStart(2,'0')
+   const title=document.createElement('bdi');title.textContent=name
+   button.append(label,title)
+   return button
+  }))
+ }
+ for(const [i,b] of [...$('cues').children].entries())b.setAttribute('aria-current',String(i===s.index))
+ const count=Math.max(0,Math.min(512,Number(s.outputs)||0))
+ if($('output').options.length!==count){
+  const old=$('output').selectedIndex
+  $('output').replaceChildren()
+  for(let i=0;i<count;i++)$('output').add(new Option(t('Выход')+' '+(i+1),i))
+  $('output').selectedIndex=Math.max(0,Math.min(old,count-1))
+ }
+ if(!online)note('Пульт готов')
+ connected(true,'На связи')
+}
+async function request(path,options={}){
+ const ac=new AbortController(),timeout=setTimeout(()=>ac.abort(),3500)
+ try{
+  return await fetch('/remote/'+path,{method:options.method||'GET',body:options.body,headers:{...auth,...options.headers},credentials:'omit',cache:'no-store',signal:ac.signal})
+ }finally{clearTimeout(timeout)}
+}
+async function refresh(){
+ if(polling)return
+ if(!/^[a-f0-9-]{36}$/i.test(token)){
+  connected(false,'Нет ключа')
+  note('Откройте полную ссылку управления из ReArena.',true);return
+ }
+ polling=true
+ try{
+  const response=await request('state')
+  if(response.status===403){connected(false,'Нет доступа');note('Получите новую ссылку на пульте оператора.',true);return}
+  if(!response.ok)throw Error()
+  render(await response.json())
+ }catch{
+  connected(false,'Нет связи')
+  note('Проверьте сеть и состояние ReArena. Команды не накапливаются.',true)
+ }finally{
+  polling=false
+  clearTimeout(timer)
+  timer=setTimeout(refresh,document.hidden?3000:600)
+ }
+}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){clearTimeout(timer);refresh()}})
+document.addEventListener('click',async e=>{
+ const b=e.target.closest('[data-command]')
+ if(!b||b.disabled||busy||!online)return
+ const command=b.dataset.command
+ if(command==='go'||command==='exit'){
+  if(Date.now()-lastSent<500)return
+  lastSent=Date.now()
+ }
+ busy=true;updateButtons()
+ try{
+  const r=await request('action',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({command})})
+  if(!r.ok)throw Error()
+  note('Команда передана · проверьте эфир')
+  setTimeout(refresh,100)
+ }catch{note('Нет подтверждения. Проверьте эфир перед повтором.',true)}
+ finally{busy=false;updateButtons()}
+})
+$('view').onclick=()=>{
+ if(!online||!state.viewer)return
+ const url=new URL(state.viewer,location.origin)
+ if(url.origin!==location.origin||url.pathname!=='/'||!url.searchParams.has('key')||url.searchParams.has('admin'))return
+ url.hash=''
+ url.searchParams.set('lang',language)
+ url.searchParams.set('out',$('output').value)
+ window.open(url.href,'_blank','noopener,noreferrer')
+}
+refresh()
+})()
+</script>
+</html>

@@ -1,0 +1,82 @@
+{
+  "title": "ReArena Studio | Vidéo en direct sur plusieurs écrans",
+  "description": "Créez des scènes pour vos spectacles et murs d’images sous Windows. Animez les calques, mêlez vidéos et diapos et pilotez le direct depuis votre téléphone.",
+  "skip": "Aller au contenu",
+  "features": "Fonctionnalités",
+  "compare": "Comparatif",
+  "download": "Télécharger",
+  "guide": "Guide",
+  "hero": [
+    "Une scène.",
+    "Tous vos écrans."
+  ],
+  "lead": "ReArena Studio est un éditeur pour le spectacle vivant et les murs d’images. Répartissez vos contenus sur plusieurs écrans, préparez la scène suivante et lancez-la au bon moment.",
+  "installer": "Programme d’installation",
+  "portable": "ZIP sans installation",
+  "editor": "Éditeur",
+  "stage": "Vue d’ensemble",
+  "show": "Direct",
+  "alt": [
+    "Éditeur de ReArena avec le canevas, les calques et la chronologie de l’animation.",
+    "Vue d’ensemble de la scène et de la répartition des contenus sur plusieurs écrans.",
+    "Régie avec la scène en cours de diffusion et un aperçu de la suivante."
+  ],
+  "workflow": "De la création à la diffusion",
+  "cards": [
+    [
+      "Un canevas pour tous les écrans",
+      "Disposez les moniteurs comme sur le lieu du spectacle. Compensez la largeur des bordures pour préserver la continuité de l’image entre les dalles."
+    ],
+    [
+      "Animation par paramètre",
+      "Placez des images clés indépendantes pour chaque propriété. Ajustez les courbes de Bézier pour régler les accélérations et les ralentissements."
+    ],
+    [
+      "Vidéos et présentations",
+      "Superposez des vidéos avec canal alpha ou retirez un fond coloré par incrustation chromatique. Importez des PDF et des PPTX sous forme de diapositives fixes."
+    ],
+    [
+      "Régie sur téléphone",
+      "Scannez le code QR pour changer de scène ou de diapositive. Vous pouvez aussi afficher une sortie vidéo dans le navigateur d’un autre appareil."
+    ]
+  ],
+  "comparison": "Quel outil pour quel usage ?",
+  "intro": "Repérez les tâches à effectuer avant et pendant le spectacle. La dernière colonne précise ce que ReArena prend en charge et ses limites.",
+  "task": "Tâche",
+  "tool": "Outil",
+  "approach": "Fonctionnement dans ReArena",
+  "rows": [
+    [
+      "Murs d’images et mapping vidéo",
+      "Répartissez la scène sur des écrans rectangulaires en compensant les bordures. La déformation géométrique libre pour les surfaces irrégulières n’est pas prise en charge."
+    ],
+    [
+      "Montage vidéo non linéaire",
+      "Réglez la durée et l’animation des calques pour la lecture en direct. L’export du montage en fichier vidéo n’est pas disponible."
+    ],
+    [
+      "Régie et diffusion en direct",
+      "Combinez caméras et fichiers vidéo pour alimenter des écrans locaux ou en réseau. ReArena ne diffuse pas de flux RTMP."
+    ]
+  ],
+  "sources": "Documentation officielle",
+  "faq": "Questions fréquentes",
+  "questions": [
+    [
+      "Quelle configuration faut-il prévoir ?",
+      "Un PC sous Windows x64 avec un pilote graphique compatible avec wgpu. L’éditeur natif fonctionne sans WebView2."
+    ],
+    [
+      "Comment piloter le spectacle depuis mon téléphone ?",
+      "Lancez ReArena en mode réseau local, connectez le téléphone au même réseau et scannez le code QR de la télécommande. La connexion HTTP n’est pas chiffrée. Utilisez un réseau de confiance et réservez le code à la personne en régie."
+    ],
+    [
+      "Quel décalage prévoir entre les écrans ?",
+      "L’objectif est de limiter le décalage entre les sorties à 100 ms. Le réseau, le décodage et les écrans influent sur le résultat. Mesurez le décalage réel sur les dalles lors des répétitions."
+    ]
+  ],
+  "get": "Téléchargez ReArena Studio",
+  "checksums": "Sommes de contrôle",
+  "language": "Langue",
+  "note": "Cette version ne porte pas de signature numérique. Le guide est en russe."
+}

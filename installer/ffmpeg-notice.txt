@@ -1,0 +1,9 @@
+This application uses separate, unmodified FFmpeg command line programs.
+FFmpeg is copyright the FFmpeg developers. See LICENSE.txt and configuration.txt.
+The FFmpeg programs and their shared libraries can be replaced independently.
+Release n8.1.4-49-gaa9f7a5289-20261225, shared LGPL Windows x64 build.
+FFmpeg sources https://github.com/FFmpeg/FFmpeg/tree/aa9f7a5289
+Build scripts and dependency sources https://github.com/FFmpeg-Builds/FFmpeg-Builds
+Upstream release https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases
+Archive ffmpeg-n8.1-latest-win64-lgpl-shared-8.1.zip
+Archive SHA-256 070a4496c0d4855404f29cfffd88843f917b0daf87af9c33666a08b3128ead8e

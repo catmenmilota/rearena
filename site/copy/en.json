@@ -1,0 +1,82 @@
+{
+  "title": "ReArena — Multi-Screen Control for Live Shows",
+  "description": "Build video walls, animate layers and run live shows from your phone. ReArena for Windows sends scenes to local displays and browsers on your network.",
+  "skip": "Skip to content",
+  "features": "Features",
+  "compare": "Compare",
+  "download": "Download",
+  "guide": "User guide",
+  "hero": [
+    "One scene.",
+    "Every screen."
+  ],
+  "lead": "ReArena is a Windows app for live shows and video walls. Arrange your screens, prepare scenes and run the show from your computer or phone.",
+  "installer": "Installer",
+  "portable": "Portable ZIP",
+  "editor": "Editor",
+  "stage": "Full scene",
+  "show": "Live",
+  "alt": [
+    "ReArena editor with a canvas, layers and animation tracks",
+    "Screen layout on a shared scene canvas",
+    "Operator view showing the live scene and a preview of the next scene"
+  ],
+  "workflow": "From screen layout to live show",
+  "cards": [
+    [
+      "Video walls",
+      "Arrange displays on one canvas and span an image across multiple panels. Use bezel compensation to keep lines aligned across the gaps."
+    ],
+    [
+      "Keyframe animation",
+      "Set independent keyframes for position, size, rotation and opacity. Shape acceleration and deceleration with Bézier curves."
+    ],
+    [
+      "Video and slides",
+      "Use video with an alpha channel or remove a colored background with chroma key. PDF pages and PPTX slides import as static images."
+    ],
+    [
+      "Phone remote",
+      "Scan a QR code to open the remote in your browser. Switch scenes, start videos and pause playback."
+    ]
+  ],
+  "comparison": "Which tool fits your show?",
+  "intro": "Start with the task you need to perform. See what ReArena supports and where its limits are for each workflow.",
+  "task": "Task",
+  "tool": "Tool",
+  "approach": "How ReArena handles it",
+  "rows": [
+    [
+      "Video walls and projection mapping",
+      "Lay out content on rectangular screens and compensate for panel bezels. Freeform projection warping is unavailable."
+    ],
+    [
+      "Nonlinear editing",
+      "Animate layers on a timeline and play scenes live. ReArena cannot export an edited sequence as a video file."
+    ],
+    [
+      "Live production and streaming",
+      "Send scenes to monitors and browser receivers on your network. ReArena does not stream to RTMP destinations."
+    ]
+  ],
+  "sources": "Official documentation",
+  "faq": "Frequently asked questions",
+  "questions": [
+    [
+      "What do I need to run ReArena?",
+      "The editor requires 64-bit Windows on an x64 PC and a GPU with a wgpu-compatible driver. Test your project on the computer and displays you plan to use at the venue."
+    ],
+    [
+      "How do I control a show from my phone?",
+      "Connect your phone and computer to the same trusted local network. Enable network access in ReArena and scan the remote’s QR code. The HTTP connection is unencrypted. Keep the link private."
+    ],
+    [
+      "How closely do screens stay in sync?",
+      "ReArena targets a timing difference of 100 ms or less. Its estimate uses reports from the receivers. To check the actual delay across displays and video processors, film a test flash on all screens with one camera."
+    ]
+  ],
+  "get": "Download ReArena for Windows",
+  "checksums": "Checksums",
+  "language": "Language",
+  "note": "This build is unsigned. The user guide is in Russian."
+}

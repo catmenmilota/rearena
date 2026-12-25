@@ -1,0 +1,7 @@
+.tools/
+target/
+*.arena
+bench-results*.json
+dist/
+site/public/
+agents.md
