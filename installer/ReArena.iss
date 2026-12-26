@@ -1,5 +1,5 @@
 ﻿#define AppName "ReArena"
-#define Version "0.4.1"
+#define Version "0.4.2"
 [Setup]
 AppId={{272C3DC3-C08F-45DA-BD9E-F8B7788E572E}
 AppName={#AppName}
@@ -24,7 +24,7 @@ OutputDir=..\dist\{#Version}
 OutputBaseFilename=ReArena-Setup-x64
 Uninstallable=not TestInstall
 UsePreviousAppDir=yes
-UsePreviousTasks=no
+UsePreviousTasks=yes
 ShowLanguageDialog=yes
 LanguageDetectionMethod=uilanguage
 [Languages]
@@ -70,6 +70,12 @@ Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; Flags: unchecked
 Name: "association"; Description: "{cm:AssocFileExtension,ReArena,.arena}"
 [Files]
 Source: "..\dist\{#Version}\ReArena\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs
+[INI]
+Filename: "{app}\ReArena.install"; Section: "Setup"; Key: "Installed"; String: "1"; Check: not TestInstall
+
+[UninstallDelete]
+Type: files; Name: "{app}\ReArena.install"
+
 [Icons]
 Name: "{group}\ReArena"; Filename: "{app}\ReArena.exe"; Check: not TestInstall
 Name: "{group}\ReArena — {code:ShortcutTitle|GuideTitle}"; Filename: "{app}\Guide.html"; Comment: "{cm:GuideTitle}"; Check: not TestInstall

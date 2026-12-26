@@ -403,6 +403,23 @@ function updateMenu(){
  menuState=mode+selected
  window.ipc.postMessage(JSON.stringify({type:'menu-state',mode,selected}))
 }
+let updateState
+function renderUpdates(){
+ const box=document.getElementById('desktop-updates')
+ if(!box||!updateState)return
+ const {enabled,status,version}=updateState
+ const labels={checking:'Проверка и загрузка…',current:'Установлена последняя версия',ready:'Обновление при выходе',error:'Ошибка проверки или загрузки',failed:'Обновление не установлено'}
+ box.hidden=false
+ box.querySelector('input').checked=enabled
+ box.querySelector('small').textContent=enabled?(labels[status]||''):''
+ box.querySelector('b').textContent=enabled&&version?' v'+version:''
+ box.querySelector('button').hidden=!enabled||status==='ready'||status==='checking'
+ box.querySelector('input').onchange=e=>requestUpdates({enabled:e.target.checked,check:e.target.checked})
+ box.querySelector('button').onclick=()=>requestUpdates({check:true})
+}
+function requestUpdates(data){
+ window.ipc.postMessage(JSON.stringify({type:'updates',...data}))
+}
 function home(){
  mode='home';updateMenu()
  heldVideos.clear()
@@ -410,11 +427,13 @@ function home(){
  '<div class="welcome"><div class="startmenu"><h1>Проекты</h1>'+
  btn('new','＋ &nbsp; Новый проект','primary')+btn('open','Открыть проект…')+
  (project?'<h3>Текущий проект</h3>'+btn('edit',esc(project.name)):'')+
- '<div class="grow"></div><small>ReArena Studio &nbsp; 0.4.1</small>'+
+ '<div class="grow"></div><small>ReArena Studio &nbsp; 0.4.2</small>'+
+ (window.rearena?.operator?'<div id="desktop-updates" hidden><label><input type="checkbox"> <span>Автообновление</span></label><div><small></small><b></b></div><button>Проверить обновления</button></div>':'')+
  (window.rearena?'<button onclick="window.ipc.postMessage(JSON.stringify({type:\'help\'}))">Руководство &nbsp; F1</button>':'')+
  '</div><div class="startcontent"><h2>Знакомство с ReArena</h2>'+
  btn('demo','<canvas></canvas><div class="demolabel"><b>Орбита</b><small>Демо-проект &nbsp; / &nbsp; 3 сцены &nbsp; / &nbsp; 1920 × 1080</small><span>Открыть &nbsp; ↗</span></div>','democard')+
  '<p>Откройте демо, выберите слой и переместите его на холсте. Для показа перейдите в «Сценарий».</p></div></div>'
+ renderUpdates()
  draw($('canvas'),demo().scenes[0].screens[0],2,'next')
 }
 let scenario=0
@@ -1488,6 +1507,13 @@ window.requestStudioClose=()=>{
  window.ipc.postMessage(JSON.stringify({type:dirty?'confirm-close':'close'}))
 }
 if(admin){
+ if(window.rearena?.operator && window.ipc){
+  window.rearenaUpdate=state=>{updateState=state;renderUpdates()}
+  requestUpdates({init:true})
+  setInterval(()=>{
+   if(updateState?.enabled && !updateState.version && !live && !pending && !playing && mode==='home')requestUpdates({check:true})
+  },6*60*60*1000)
+ }
  bindCommands({read:()=>({project,mode,scene:project&&scene(),screen:mode==='edit'&&screen(),layer:mode==='edit'&&layer(),index:li}),
   action,toast,hitStage,seek(index,t){finishTransform();playing=false;li=index;if(t!=null)time=t;inspector();updateTime()}})
  info=await (await checked('/info?admin='+admin)).json()

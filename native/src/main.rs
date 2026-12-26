@@ -14,6 +14,7 @@ mod remote;
 mod server;
 mod shell;
 mod webshell;
+mod update;
 fn ensure_runtime() -> crate::Result<()> {
     if wry::webview_version().is_ok_and(|v| !v.is_empty()) {
         return Ok(());

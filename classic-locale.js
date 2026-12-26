@@ -14,6 +14,13 @@
   }
  }
  const extra = {
+ "Автообновление":["Automatic updates","Mises à jour automatiques","Actualización automática","自动更新","التحديث التلقائي"],
+ "Проверить обновления":["Check for updates","Rechercher des mises à jour","Buscar actualizaciones","检查更新","البحث عن تحديثات"],
+ "Проверка и загрузка…":["Checking and downloading…","Vérification et téléchargement…","Comprobando y descargando…","正在检查并下载…","جارٍ البحث والتنزيل…"],
+ "Установлена последняя версия":["Up to date","À jour","Versión al día","已是最新版本","لديك أحدث إصدار"],
+ "Обновление при выходе":["Will update on exit","Mise à jour à la fermeture","Se actualizará al salir","退出时更新","سيتم التحديث عند الخروج"],
+ "Ошибка проверки или загрузки":["Check or download failed","Échec de la vérification ou du téléchargement","Error de comprobación o descarga","检查或下载失败","فشل البحث أو التنزيل"],
+ "Обновление не установлено":["Update failed to install","Échec de l’installation","No se pudo instalar","更新安装失败","تعذر تثبيت التحديث"],
  "Шрифт":["Font","Police","Fuente","字体","الخط"],
  "Начертание":["Weight","Graisse","Peso","字重","الوزن"],
   "Язык": ["Language","Langue","Idioma","语言","اللغة"],

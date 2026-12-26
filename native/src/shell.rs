@@ -1058,7 +1058,7 @@ impl Studio {
                     }
                     ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
                         if self.mode == Mode::Home {
-                            ui.weak("STUDIO   /   0.4.1");
+                            ui.weak("STUDIO   /   0.4.2");
                             return;
                         }
                         if primary(ui, crate::i18n::t("Сохранить"), BLUE) {

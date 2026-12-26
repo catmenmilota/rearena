@@ -19,7 +19,7 @@ for (const [i,id] of chapters.entries()) {
 }
 fs.writeFileSync(path.join(root,'Guide.html'), `<!doctype html>
 <html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ReArena 0.4.1 · Руководство</title>
+<title>ReArena 0.4.2 · Руководство</title>
 <style>
 *{box-sizing:border-box}html{background:#1d1e20;color:#dddfe3;font:16px/1.6 "Segoe UI",sans-serif;scroll-padding-top:22px}
 body{margin:0}aside{position:fixed;inset:0 auto 0 0;width:296px;overflow:auto;background:#27282b;border-right:1px solid #111;padding:26px 15px}
@@ -36,7 +36,7 @@ code,pre{font:14px/1.5 Consolas,monospace;color:#acd9fc;background:#141517;paddi
 @media(max-width:850px){aside{position:static;width:auto}main{margin:0}nav a{padding:5px}}
 @media print{aside,dialog{display:none}main{margin:0;padding:0}article{padding:0;break-before:page;border:none}article:first-child{break-before:auto}*{color:black!important;background:white!important;font-size:10pt}h2,h3{break-after:avoid}tr,img{break-inside:avoid}.table{overflow:visible}}
 </style>
-<aside><header>ReArena <small>0.4.1 / СПРАВКА</small></header>
+<aside><header>ReArena <small>0.4.2 / СПРАВКА</small></header>
 <input type="search" aria-label="Поиск по руководству" placeholder="Поиск по руководству">
 <nav>${nav}</nav><output></output><br><button onclick="print()">Печать / PDF</button></aside>
 <main>${body}</main><dialog aria-label="Увеличенный снимок"><img alt=""></dialog>

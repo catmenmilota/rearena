@@ -20,6 +20,7 @@ use url::Url;
 use wry::{NewWindowResponse, WebContext, WebView, WebViewBuilder, WebViewBuilderExtWindows};
 
 enum Action {
+    Checked(std::result::Result<Option<crate::update::Update>, ()>),
     Ipc(u64, Value),
     Command(&'static str),
 }
@@ -440,17 +441,48 @@ pub fn run(url: String, smoke: bool) -> Result<()> {
         selected: false,
     };
     let mut failure = None;
+    let mut updater = if smoke { None } else { crate::update::Updater::new() };
     let deadline = Instant::now() + Duration::from_secs(60);
     let mut refresh = Instant::now() + Duration::from_secs(3);
     event_loop.run_return(|event,target,flow|{
         if matches!(*flow,ControlFlow::ExitWithCode(_)){return}
         let mut quit=false;
+        let mut notify=false;
         match event{
+            Event::UserEvent(Action::Checked(result))=>{
+                if let Some(u)=&mut updater {
+                    u.busy=false;
+                    u.status=match result {
+                        Ok(Some(update))=>{u.ready=Some(update);"ready"},
+                        Ok(None)=>"current",
+                        Err(())=>"error"
+                    };
+                    notify=true;
+                }
+            }
+            Event::UserEvent(Action::Ipc(0,msg)) if msg["type"]=="updates"=>{
+                if let Some(u)=&mut updater {
+                    if let Some(enabled)=msg["enabled"].as_bool(){u.toggle(enabled)}
+                    if msg["check"]==true || (msg["init"]==true && u.status=="idle") {
+                        let proxy=host.browser.proxy.clone();
+                        u.check(move|result|{let _=proxy.send_event(Action::Checked(result));});
+                    }
+                    notify=true;
+                }
+            }
             Event::UserEvent(Action::Command(cmd))=>host.command(cmd),
-            Event::UserEvent(Action::Ipc(id,msg))=>match host.ipc(id,msg,target){
-                Ok(stop)=>quit=stop,
+            Event::UserEvent(Action::Ipc(id,msg))=>{
+              let normal_close=id==0 && msg["type"]=="close";
+              match host.ipc(id,msg,target){
+                Ok(stop)=>{
+                    quit=stop;
+                    if stop && normal_close {
+                        if let Some(u)=&updater {u.install_on_exit()}
+                    }
+                },
                 Err(err) if smoke=>{failure=Some(err);quit=true}
                 Err(err)=>host.refresh(&err.to_string())
+              }
             },
             Event::WindowEvent{event:WindowEvent::CloseRequested,window_id,..}=>{
                 if window_id==host.editor.window.id(){
@@ -462,6 +494,12 @@ pub fn run(url: String, smoke: bool) -> Result<()> {
                 }
             }
             _=>{}
+        }
+        if notify {
+            if let Some(u)=&updater {
+                let state=json!({"enabled":u.enabled,"status":u.status,"version":u.ready.as_ref().map(|r|&r.version)});
+                host.editor.script(&format!("window.rearenaUpdate?.({state})"));
+            }
         }
         let now=Instant::now();
         if smoke&&now>=deadline{

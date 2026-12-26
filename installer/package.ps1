@@ -2,7 +2,7 @@ param([string]$Compiler='ISCC.exe',[switch]$SkipBuild)
 $ErrorActionPreference='Stop'
 Set-Location (Split-Path $PSScriptRoot)
 if (!$SkipBuild) {& .\build-native.ps1}
-$release=Join-Path $PWD 'dist\0.4.1'
+$release=Join-Path $PWD 'dist\0.4.2'
 $dest=Join-Path $release 'ReArena'
 # Check the entire tree before writing to it. An old build, a user project
 # or a log dropped next to the executable must never enter a distribution.

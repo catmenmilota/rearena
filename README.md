@@ -6,6 +6,12 @@
 
 ![Native ReArena Studio editor with a selected title and independent animation tracks](site/screens/en/editor.png)
 
+## Desktop updates
+
+Install or extract 0.4.2 or later once. The packaged Windows operator checks GitHub Releases on startup and downloads a newer stable installer in the background. Save your project and quit normally to apply it. Allow setup to finish before reopening. Portable copies stay portable. Use **Projects → Automatic updates** to opt out or check again. This setting applies to all copies under your Windows account.
+
+Updates require Windows PowerShell and access to GitHub. The updater trusts this repository and GitHub's HTTPS API. It verifies the asset SHA-256 digest after download and before execution. Builds are unsigned, so this check does not independently authenticate the publisher.
+
 ## Run a show
 
 1. Install the Windows x64 release or extract the entire portable ZIP. Keep the FFmpeg directory next to ReArena.exe. The builds are unsigned.
